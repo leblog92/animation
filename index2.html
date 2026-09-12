@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Médiathèque — Ateliers Numériques</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0D1117;
+  --surface:#13191F;
+  --surface2:#1A2230;
+  --border:rgba(255,255,255,.07);
+  --border-hover:rgba(255,255,255,.16);
+  --gold:#C9952A;
+  --gold-mid:#D4A84B;
+  --gold-pale:rgba(201,149,42,.12);
+  --gold-glow:rgba(201,149,42,.25);
+  --teal:#1B8C97;
+  --teal-pale:rgba(27,140,151,.1);
+  --violet:#7C5CBF;
+  --violet-pale:rgba(124,92,191,.1);
+  --rose:#C05C7E;
+  --rose-pale:rgba(192,92,126,.1);
+  --sage:#4A8C6A;
+  --sage-pale:rgba(74,140,106,.1);
+  --text:#E8E2D9;
+  --text-muted:rgba(232,226,217,.45);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Outfit',system-ui,sans-serif;
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── GRAIN OVERLAY ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity:.025;
+  pointer-events:none;
+}
+
+/* ── AMBIENT LIGHT ── */
+.ambient{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 10%, rgba(201,149,42,.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 90%, rgba(27,140,151,.05) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 60% at 50% 50%, rgba(124,92,191,.03) 0%, transparent 70%);
+}
+
+/* ── HEADER ── */
+header{
+  position:relative;z-index:10;
+  border-bottom:1px solid var(--border);
+  background:rgba(13,17,23,.85);
+  backdrop-filter:blur(16px);
+}
+.header-inner{
+  max-width:1200px;margin:0 auto;padding:0 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:64px;
+}
+.header-brand{
+  display:flex;align-items:center;gap:.9rem;
+  font-family:var(--serif);font-size:1.2rem;color:var(--gold-mid);
+  font-weight:700;letter-spacing:.02em;text-decoration:none;
+}
+.brand-icon{
+  width:34px;height:34px;border-radius:6px;
+  background:var(--gold-pale);border:1px solid rgba(201,149,42,.3);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.header-meta{
+  font-size:.75rem;color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase;
+}
+
+/* ── HERO ── */
+.hero{
+  position:relative;z-index:5;
+  padding:5rem 2.5rem 3.5rem;
+  max-width:1200px;margin:0 auto;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.6rem;
+  color:var(--gold);font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  margin-bottom:1.5rem;
+}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold);opacity:.6}
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(3rem,6vw,5.5rem);
+  line-height:1.0;
+  font-weight:700;color:var(--text);
+  margin-bottom:1rem;
+}
+.hero h1 em{color:var(--gold-mid);font-style:italic}
+.hero-sub{
+  font-size:1rem;color:var(--text-muted);max-width:520px;
+  line-height:1.75;margin-bottom:2.5rem;font-weight:300;
+}
+.hero-stats{
+  display:flex;gap:2.5rem;flex-wrap:wrap;
+  padding-top:2rem;border-top:1px solid var(--border);
+}
+.stat{display:flex;flex-direction:column;gap:.2rem}
+.stat-num{
+  font-family:var(--serif);font-size:2rem;color:var(--gold-mid);
+  font-weight:700;line-height:1;
+}
+.stat-label{font-size:.72rem;color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase}
+
+/* ── MAIN GRID ── */
+.main{
+  position:relative;z-index:5;
+  max-width:1200px;margin:0 auto;padding:0 2.5rem 6rem;
+}
+
+/* ── SECTION LABEL ── */
+.section-label{
+  display:flex;align-items:center;gap:.75rem;
+  font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--text-muted);margin-bottom:1.5rem;
+}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ── ESPACES GRID ── */
+.espaces{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5rem;margin-bottom:3rem}
+
+/* ── ESPACE CARD ── */
+.espace-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  transition:border-color .3s, box-shadow .3s, transform .3s;
+  cursor:pointer;
+  display:flex;flex-direction:column;
+}
+.espace-card:hover{
+  border-color:var(--border-hover);
+  transform:translateY(-4px);
+  box-shadow:0 20px 48px rgba(0,0,0,.35);
+}
+
+.espace-header{
+  padding:1.75rem 1.75rem 1.25rem;
+  position:relative;overflow:hidden;
+}
+.espace-header::before{
+  content:'';position:absolute;inset:0;
+  background:var(--accent-pale,var(--gold-pale));
+  opacity:0;transition:opacity .3s;
+}
+.espace-card:hover .espace-header::before{opacity:1}
+
+.espace-icon-wrap{
+  width:48px;height:48px;border-radius:10px;
+  background:var(--accent-pale,var(--gold-pale));
+  border:1px solid var(--accent-border,rgba(201,149,42,.25));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;margin-bottom:1.25rem;
+  position:relative;z-index:1;
+  transition:transform .3s;
+}
+.espace-card:hover .espace-icon-wrap{transform:scale(1.08)}
+
+.espace-kicker{
+  font-size:.65rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent-color,var(--gold));margin-bottom:.5rem;
+  position:relative;z-index:1;
+}
+.espace-title{
+  font-family:var(--serif);font-size:1.6rem;font-weight:700;
+  color:var(--text);line-height:1.15;margin-bottom:.5rem;
+  position:relative;z-index:1;
+}
+.espace-desc{
+  font-size:.85rem;color:var(--text-muted);line-height:1.65;font-weight:300;
+  position:relative;z-index:1;
+}
+
+.espace-divider{
+  height:1px;background:var(--border);margin:0 1.75rem;
+}
+
+/* ── PAGES LIST ── */
+.espace-pages{padding:1.25rem 1.75rem 1.5rem;flex:1}
+.pages-label{
+  font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--text-muted);margin-bottom:.85rem;font-weight:500;
+}
+.page-link{
+  display:flex;align-items:center;gap:.75rem;
+  padding:.5rem .65rem;border-radius:6px;
+  text-decoration:none;color:var(--text);
+  transition:all .2s;margin-bottom:.15rem;
+}
+.page-link:hover{
+  background:var(--accent-pale,var(--gold-pale));
+  color:var(--accent-color,var(--gold-mid));
+}
+.page-link-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--accent-color,var(--gold));
+  flex-shrink:0;opacity:.5;transition:opacity .2s;
+}
+.page-link:hover .page-link-dot{opacity:1}
+.page-link-name{font-size:.88rem;font-weight:400;flex:1}
+.page-link-arrow{
+  font-size:.75rem;color:var(--text-muted);opacity:0;
+  transition:opacity .2s, transform .2s;
+}
+.page-link:hover .page-link-arrow{opacity:1;transform:translateX(2px)}
+
+/* ── ESPACE FOOTER ── */
+.espace-footer{
+  padding:.85rem 1.75rem;
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.ef-count{
+  font-size:.72rem;color:var(--text-muted);letter-spacing:.04em;
+}
+.ef-btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-size:.75rem;font-weight:500;
+  color:var(--accent-color,var(--gold));
+  border:1px solid var(--accent-border,rgba(201,149,42,.3));
+  border-radius:20px;padding:.25rem .85rem;text-decoration:none;
+  transition:all .2s;
+}
+.ef-btn:hover{
+  background:var(--accent-pale,var(--gold-pale));
+  border-color:var(--accent-color,var(--gold));
+}
+.ef-btn::after{content:'→';font-size:.7rem}
+
+/* ── PLACEHOLDER CARD ── */
+.espace-card.placeholder{
+  border-style:dashed;
+  background:transparent;cursor:default;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:240px;padding:2rem;text-align:center;
+}
+.espace-card.placeholder:hover{transform:none;box-shadow:none;border-color:rgba(255,255,255,.12)}
+.placeholder-icon{font-size:2rem;opacity:.2;margin-bottom:1rem}
+.placeholder-text{font-size:.85rem;color:var(--text-muted);line-height:1.65;max-width:220px}
+.placeholder-code{
+  margin-top:1.25rem;
+  font-size:.7rem;color:var(--text-muted);opacity:.5;
+  font-family:monospace;background:rgba(255,255,255,.04);
+  padding:.3rem .75rem;border-radius:4px;border:1px solid var(--border);
+}
+
+/* ── FOOTER ── */
+footer{
+  position:relative;z-index:5;
+  border-top:1px solid var(--border);
+  padding:1.5rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  max-width:1200px;margin:0 auto;flex-wrap:wrap;gap:1rem;
+}
+.footer-left{font-size:.75rem;color:var(--text-muted)}
+.footer-right{
+  display:flex;gap:1.5rem;
+}
+.footer-right a{
+  font-size:.75rem;color:var(--text-muted);text-decoration:none;
+  transition:color .2s;
+}
+.footer-right a:hover{color:var(--gold)}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.hero{animation:fadeUp .7s ease both}
+.espace-card{animation:fadeUp .6s ease both}
+.espace-card:nth-child(1){animation-delay:.05s}
+.espace-card:nth-child(2){animation-delay:.12s}
+.espace-card:nth-child(3){animation-delay:.19s}
+.espace-card:nth-child(4){animation-delay:.26s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .header-inner{padding:0 1.25rem}
+  .hero{padding:3.5rem 1.25rem 2.5rem}
+  .main{padding:0 1.25rem 4rem}
+  .espaces{grid-template-columns:1fr}
+  .hero-stats{gap:1.75rem}
+  footer{padding:1.25rem}
+}
+</style>
+</head>
+<body>
+
+<div class="ambient"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="header-brand">
+      <div class="brand-icon">🏛️</div>
+      Médiathèque Numérique
+    </a>
+    <span class="header-meta">Ateliers &amp; ressources</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Portail des ateliers</div>
+  <h1>Espaces<br><em>d'apprentissage</em></h1>
+  <p class="hero-sub">Naviguez entre les différents espaces thématiques. Chaque espace regroupe ses ressources, guides et ateliers pratiques.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num" id="count-espaces">2</span>
+      <span class="stat-label">Espaces actifs</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="count-pages">8</span>
+      <span class="stat-label">Pages disponibles</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">∞</span>
+      <span class="stat-label">À venir</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="section-label">Espaces disponibles</div>
+
+  <div class="espaces" id="espaces-grid">
+
+    <!-- ── ESPACE : PATRIMOINE ── -->
+    <div class="espace-card" style="--accent-color:var(--gold);--accent-pale:var(--gold-pale);--accent-border:rgba(201,149,42,.25)">
+      <div class="espace-header">
+        <div class="espace-icon-wrap">🏺</div>
+        <div class="espace-kicker">Atelier numérique</div>
+        <div class="espace-title">Patrimoine en Réalité Augmentée</div>
+        <div class="espace-desc">Découvrir la réalité augmentée appliquée au patrimoine historique et archéologique. Guide participant, outils, ressources.</div>
+      </div>
+      <div class="espace-divider"></div>
+      <div class="espace-pages">
+        <div class="pages-label">Pages de l'espace</div>
+        <a class="page-link" href="patrimoine/documentation.html">
+          <span class="page-link-dot"></span>
+          <span class="page-link-name">📋 Programme de l'atelier</span>
+          <span class="page-link-arrow">›</span>
+        </a>
+        <a class="page-link" href="patrimoine/patrimoine.html">
+          <span class="page-link-dot"></span>
+          <span class="page-link-name">📖 Guide du participant</span>
+          <span class="page-link-arrow">›</span>
+        </a>
+        <a class="page-link" href="patrimoine/anastylose.html">
+          <span class="page-link-dot"></span>
+          <span class="page-link-name">🧱 L'Anastylose</span>
+          <span class="page-link-arrow">›</span>
+        </a>
+      </div>
+      <div class="espace-footer">
+        <span class="ef-count">3 pages</span>
+        <a class="ef-btn" href="patrimoine/documentation.html">Entrer</a>
+      </div>
+    </div>
+
+    <!-- ── ESPACE : CO-ÉCRITURE ── -->
+    <div class="espace-card" style="--accent-color:var(--teal);--accent-pale:var(--teal-pale);--accent-border:rgba(27,140,151,.25)">
+      <div class="espace-header">
+        <div class="espace-icon-wrap">✍️</div>
+        <div class="espace-kicker">Atelier créatif</div>
+        <div class="espace-title">Co-écriture avec l'IA</div>
+        <div class="espace-desc">Explorer les nouvelles pratiques d'écriture collaborative avec l'intelligence artificielle. Quatre ateliers progressifs.</div>
+      </div>
+      <div class="espace-divider"></div>
+      <div class="espace-pages">
+        <div class="pages-label">Pages de l'espace</div>
+        <a class="page-link" href="co-ecriture/co-ecriture-ia.html">
+          <span class="page-link-dot"></span>
+          <span class="page-link-name">🗺️ Introduction &amp; présentation</span>
+          <span class="page-link-arrow">›</span>
+        </a>
+        <a class="page-link" href="co-ecriture/atelier-I.html">
+          <span class="page-link-dot"></span>
+          <span class="page-link-name">📝 Atelier I</span>
+          <span class="page-link-arrow">›</span>
+        </a>
+        <a class="page-link" href="co-ecriture/atelier-II.html">
+          <span class="page-link-dot"></span>
+          <span class="page-link-name">📝 Atelier II</span>
+          <span class="page-link-arrow">›</span>
+        </a>
+        <a class="page-link" href="co-ecriture/atelier-III.html">
+          <span class="page-link-dot"></span>
+          <span class="page-link-name">📝 Atelier III</span>
+          <span class="page-link-arrow">›</span>
+        </a>
+        <a class="page-link" href="co-ecriture/atelier-IV.html">
+          <span class="page-link-dot"></span>
+          <span class="page-link-name">📝 Atelier IV</span>
+          <span class="page-link-arrow">›</span>
+        </a>
+      </div>
+      <div class="espace-footer">
+        <span class="ef-count">5 pages</span>
+        <a class="ef-btn" href="co-ecriture/co-ecriture-ia.html">Entrer</a>
+      </div>
+    </div>
+
+    <!-- ── ESPACE : MUSIQUE IA ── -->
+    <div class="espace-card" style="--accent-color:var(--violet);--accent-pale:var(--violet-pale);--accent-border:rgba(124,92,191,.25)">
+      <div class="espace-header">
+        <div class="espace-icon-wrap">🎵</div>
+        <div class="espace-kicker">Atelier créatif</div>
+        <div class="espace-title">Création musicale avec IA générative</div>
+        <div class="espace-desc">Initiation à la création musicale par l'IA — les mots clés pour composer votre morceau unique, sans connaissances musicales requises.</div>
+      </div>
+      <div class="espace-divider"></div>
+      <div class="espace-pages">
+        <div class="pages-label">Pages de l'espace</div>
+        <a class="page-link" href="musique/musique.html">
+          <span class="page-link-dot"></span>
+          <span class="page-link-name">🎼 Support de l'animation</span>
+          <span class="page-link-arrow">›</span>
+        </a>
+      </div>
+      <div class="espace-footer">
+        <span class="ef-count">1 page</span>
+        <a class="ef-btn" href="musique/musique.html">Entrer</a>
+      </div>
+    </div>
+
+    <!-- ── PLACEHOLDER : PROCHAIN ESPACE ── -->
+    <div class="espace-card placeholder">
+      <div class="placeholder-icon">＋</div>
+      <p class="placeholder-text">Un nouvel espace thématique sera ajouté ici. Ajoutez un dossier à la racine et référencez-le dans ce fichier.</p>
+      <div class="placeholder-code">index.html → #espaces-grid</div>
+    </div>
+
+  </div><!-- /espaces -->
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-left">© Médiathèque — Ateliers numériques · Tous droits réservés</span>
+  <nav class="footer-right">
+    <a href="patrimoine/documentation.html">Patrimoine RA</a>
+    <a href="co-ecriture/co-ecriture-ia.html">Co-écriture IA</a>
+    <a href="musique/musique.html">Musique IA</a>
+  </nav>
+</footer>
+
+<script>
+// Mise à jour automatique des compteurs
+document.addEventListener('DOMContentLoaded', () => {
+  const cards = document.querySelectorAll('.espace-card:not(.placeholder)');
+  const pages = document.querySelectorAll('.page-link');
+  document.getElementById('count-espaces').textContent = cards.length;
+  document.getElementById('count-pages').textContent = pages.length;
+
+  // Clic sur toute la carte → ouvre la page d'entrée
+  cards.forEach(card => {
+    const entryBtn = card.querySelector('.ef-btn');
+    if (!entryBtn) return;
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return; // laisser les liens internes agir normalement
+      window.location.href = entryBtn.href;
+    });
+  });
+});
+</script>
+
+</body>
+</html>
