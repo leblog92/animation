@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative Coding — Atelier THEMA</title>
+<style>
+:root{
+  --ink:#10151b; --muted:#5c6670; --paper:#f7f5f0; --card:#fff;
+  --line:#d9d8d3; --violet:#6751a4; --pink:#df4f91; --blue:#3c65a8;
+  --cyan:#42a6bd; --orange:#e79a3b; --soft:#ece8f5; --dark:#111318;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.5}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:var(--violet)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.topbar{background:#050608;color:#fff;padding:10px 5vw;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{font-weight:800;letter-spacing:.06em}
+.badge{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.hero{padding:44px 5vw 34px;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;max-width:1300px;margin:auto}
+.eyebrow{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--violet);font-weight:800}
+h1{font-size:clamp(3.2rem,8vw,7rem);line-height:.82;letter-spacing:-.06em;margin:15px 0 22px;max-width:700px}
+h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1.05;letter-spacing:-.035em;margin:.2em 0 .5em}
+h3{margin:.2em 0 .5em}
+.lead{font-size:1.15rem;max-width:680px;color:#333b44}
+.welcome{background:#fff;border:1px solid var(--line);border-left:7px solid var(--pink);padding:18px 20px;border-radius:14px;margin-top:22px}
+.hero-canvas{background:#090a0d;border-radius:20px;min-height:330px;position:relative;overflow:hidden;box-shadow:0 18px 50px #0002}
+canvas{display:block;width:100%;height:100%}
+.demo-label{position:absolute;left:16px;bottom:14px;color:#fff;background:#000a;padding:7px 10px;border-radius:999px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.container{width:min(1200px,90vw);margin:auto}
+.nav{position:sticky;top:0;z-index:20;background:#f7f5f0eF;backdrop-filter:blur(12px);border-block:1px solid var(--line);padding:8px 5vw}
+.nav-inner{display:flex;gap:8px;overflow:auto;white-space:nowrap}
+.nav a{color:var(--ink);text-decoration:none;padding:8px 11px;border-radius:999px;font-size:.9rem}
+.nav a:hover{background:#fff}
+section{padding:58px 0}
+.section-head{display:grid;grid-template-columns:.3fr 1fr;gap:35px;align-items:start;margin-bottom:26px}
+.kicker{font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.75rem;color:var(--muted)}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.time-card,.artist,.example,.experiment,.lexicon-card,.resource,.facilitator{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.time-card strong{display:block;font-size:1.35rem;color:var(--violet);margin-bottom:6px}
+.artists{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.artist{min-height:180px;position:relative;overflow:hidden}
+.artist:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;right:-30px;bottom:-40px;background:radial-gradient(circle,#df4f91aa,transparent 68%)}
+.artist:nth-child(2):after{background:radial-gradient(circle,#3c65a8aa,transparent 68%)}
+.artist:nth-child(3):after{background:radial-gradient(circle,#6751a4aa,transparent 68%)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:.72rem;color:var(--muted);margin-bottom:9px}
+.examples{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.example{display:grid;grid-template-columns:1fr;gap:12px}
+.example-canvas{height:260px;background:#0b0d11;border-radius:12px;overflow:hidden}
+.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.control{background:#f3f1ed;border-radius:10px;padding:9px 11px}
+.control label{display:flex;justify-content:space-between;font-size:.82rem}
+input[type=range]{width:100%;accent-color:var(--violet)}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:9px 13px;border-radius:9px;font-weight:700}
+.btn.alt{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.purple{background:var(--violet);border-color:var(--violet)}
+.experiment{background:#101318;color:#f7f7f7;border:none;padding:0;overflow:hidden}
+.exp-top{padding:22px;border-bottom:1px solid #ffffff1a}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.level{background:#222730;color:#fff;border:1px solid #ffffff22;padding:8px 12px;border-radius:999px}
+.level.active{background:var(--pink);border-color:var(--pink)}
+.exp-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:0}
+.editor{padding:20px;background:#0b0d11}
+textarea{width:100%;min-height:390px;resize:vertical;background:#07080a;color:#e7e7e7;border:1px solid #ffffff25;border-radius:10px;padding:15px;font-family:Consolas,Monaco,monospace;font-size:.9rem;line-height:1.45;tab-size:2}
+.preview{padding:20px;background:#171a20}
+#labCanvas{width:100%;height:390px;background:#050608;border-radius:10px}
+.note{font-size:.85rem;color:#b9c0c8}
+.glossary{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.term{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px;text-align:left;color:var(--ink);font-weight:700}
+.term:hover{border-color:var(--violet)}
+.definition{display:none;margin-top:14px;padding:15px;background:#f0edf8;border-radius:12px}
+.definition.open{display:block}
+.resources{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.resource a{font-weight:800}
+footer{background:#090a0c;color:#fff;padding:36px 5vw}
+.footer-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.facilitator{background:#171a20;color:#eee;border-color:#2a2f38}
+details summary{cursor:pointer;font-weight:800}
+.small{font-size:.85rem;color:var(--muted)}
+.editable{border-bottom:1px dashed currentColor;cursor:text}
+.toast{position:fixed;right:18px;bottom:18px;background:#111;color:#fff;padding:12px 15px;border-radius:10px;display:none;z-index:50}
+@media(max-width:850px){
+ .hero,.exp-grid,.section-head{grid-template-columns:1fr}
+ .timeline,.artists,.examples,.resources{grid-template-columns:1fr}
+ .glossary{grid-template-columns:repeat(2,1fr)}
+ .hero-canvas{min-height:270px}
+}
+@media(max-width:520px){
+ h1{font-size:3.5rem}.controls{grid-template-columns:1fr}.glossary{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">ATELIER THEMA · MÉDIATHÈQUE JACQUES BAUMEL</div>
+  <div class="badge">CODE · CRÉE · IMAGINE</div>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <div>
+    <div class="eyebrow">Programmation créative · 1h30 · sans prérequis</div>
+    <h1>CREATIVE<br>CODING</h1>
+    <p class="lead">Et si le code ne servait pas seulement à faire fonctionner une machine, mais à <strong>dessiner, bouger, écouter et jouer</strong> ? Ici, on expérimente sans chercher la « bonne réponse ».</p>
+    <div class="welcome">
+      <strong>Bienvenue à la Médiathèque Jacques Baumel !</strong>
+      <div id="welcomeText">Pendant cet atelier, vous allez transformer quelques règles simples en une création qui vous ressemble. Cliquez, modifiez, recommencez : l'erreur fait partie du jeu.</div>
+    </div>
+  </div>
+  <div class="hero-canvas" aria-label="Démonstration automatique de creative coding">
+    <canvas id="heroCanvas"></canvas><div class="demo-label">mini-démo automatique</div>
+  </div>
+</section>
+
+<nav class="nav" aria-label="Navigation de l'atelier">
+ <div class="nav-inner">
+  <a href="#histoire">01 · Histoire</a><a href="#exemples">02 · Découvrir</a><a href="#laboratoire">03 · Expérimenter</a><a href="#lexique">04 · Lexique</a><a href="#continuer">05 · Continuer</a><a href="#animateur">06 · Animateur</a>
+ </div>
+</nav>
+
+<section id="histoire">
+<div class="container">
+ <div class="section-head"><div class="kicker">5 min</div><div><h2>Une idée simple : donner des règles à une machine… puis voir ce qui arrive.</h2>
+ <p>Dans les années 1960, des artistes et chercheurs commencent à utiliser les ordinateurs pour produire des formes, des tracés et des compositions à partir d'instructions mathématiques. L'ordinateur devient peu à peu un outil de création, pas seulement de calcul.</p></div></div>
+ <div class="timeline">
+  <div class="time-card"><strong>1960s</strong><b>Premiers dessins algorithmiques</b><br><span class="small">Plotters, géométrie, hasard et premiers programmes artistiques.</span></div>
+  <div class="time-card"><strong>1980–2000</strong><b>Ordinateurs personnels</b><br><span class="small">Graphisme, multimédia, démos, musique et art numérique se développent.</span></div>
+  <div class="time-card"><strong>2001–2010</strong><b>Processing</b><br><span class="small">Un environnement pensé pour apprendre à coder en créant des images, animations et interactions.</span></div>
+  <div class="time-card"><strong>2010–2025</strong><b>Le code devient matière</b><br><span class="small">p5.js, Three.js, communautés open source, web, data art, installations, performances et IA générative élargissent le terrain.</span></div>
+ </div>
+ <div class="artists">
+  <article class="artist"><span class="tag">ARTISTE · CODE · CORPS</span><h3>Zach Lieberman</h3><p>Il explore le dessin, le mouvement et l'interaction : le code devient un instrument pour observer et transformer le geste.</p></article>
+  <article class="artist"><span class="tag">ARTISTE · NATURE · GÉNÉRATIF</span><h3>Sofia Crespo</h3><p>Ses images interrogent notre perception du vivant et mélangent biologie, imagination et techniques computationnelles.</p></article>
+  <article class="artist"><span class="tag">DATA · ESPACE · IMMERSION</span><h3>Refik Anadol</h3><p>Ses installations transforment de vastes ensembles de données en environnements visuels immersifs.</p></article>
+ </div>
+ <p class="small" style="margin-top:14px">À retenir : le creative coding n'est pas un style visuel unique. C'est une manière de créer en écrivant des règles, en observant le résultat et en ajustant les règles.</p>
+</div>
+</section>
+
+<section id="exemples">
+<div class="container">
+ <div class="section-head"><div class="kicker">15 min</div><div><h2>Découvrir par l'expérience</h2><p>Chaque exemple est un petit laboratoire. Déplacez les curseurs avant de lire l'explication : votre œil comprend souvent avant les mots.</p></div></div>
+ <div class="examples">
+  <article class="example">
+   <div><span class="tag">01 · GÉNÉRATIF</span><h3>Constellation</h3><p>Des points se déplacent et se relient lorsqu'ils se rapprochent. Le même principe peut produire des cartes, des réseaux ou des paysages abstraits.</p></div>
+   <div class="example-canvas"><canvas id="ex1"></canvas></div>
+   <div class="controls">
+    <div class="control"><label>Nombre <output id="o1n">55</output></label><input id="c1n" type="range" min="10" max="120" value="55"></div>
+    <div class="control"><label>Vitesse <output id="o1s">1</output></label><input id="c1s" type="range" min="0" max="3" step=".1" value="1"></div>
+    <div class="control"><label>Distance <output id="o1d">95</output></label><input id="c1d" type="range" min="30" max="180" value="95"></div>
+    <div class="control"><label>Hasard <output id="o1r">50</output></label><input id="c1r" type="range" min="0" max="100" value="50"></div>
+   </div>
+  </article>
+
+  <article class="example">
+   <div><span class="tag">02 · RÉPÉTITION</span><h3>Rosace vivante</h3><p>Une même forme est répétée en tournant légèrement à chaque fois. Changer une règle minuscule peut transformer complètement l'ensemble.</p></div>
+   <div class="example-canvas"><canvas id="ex2"></canvas></div>
+   <div class="controls">
+    <div class="control"><label>Répétitions <output id="o2n">80</output></label><input id="c2n" type="range" min="10" max="160" value="80"></div>
+    <div class="control"><label>Taille <output id="o2s">80</output></label><input id="c2s" type="range" min="20" max="140" value="80"></div>
+    <div class="control"><label>Rotation <output id="o2r">0.12</output></label><input id="c2r" type="range" min=".01" max=".4" step=".01" value=".12"></div>
+    <div class="control"><label>Vitesse <output id="o2v">1</output></label><input id="c2v" type="range" min="0" max="3" step=".1" value="1"></div>
+   </div>
+  </article>
+
+  <article class="example">
+   <div><span class="tag">03 · SOURIS</span><h3>Champ magnétique</h3><p>La souris devient une force invisible. Les lignes sont attirées ou repoussées : l'interaction fait partie de la composition.</p></div>
+   <div class="example-canvas"><canvas id="ex3"></canvas></div>
+   <div class="controls">
+    <div class="control"><label>Force <output id="o3f">1</output></label><input id="c3f" type="range" min="-2" max="2" step=".1" value="1"></div>
+    <div class="control"><label>Lignes <output id="o3n">90</output></label><input id="c3n" type="range" min="20" max="180" value="90"></div>
+    <div class="control"><label>Longueur <output id="o3l">90</output></label><input id="c3l" type="range" min="30" max="150" value="90"></div>
+    <div class="control"><label>Oscillation <output id="o3o">2</output></label><input id="c3o" type="range" min="0" max="6" step=".1" value="2"></div>
+   </div>
+  </article>
+
+  <article class="example">
+   <div><span class="tag">04 · SON</span><h3>Le rythme dessine</h3><p>Un son très simple est généré par le navigateur. Chaque clic ajoute une impulsion et crée un motif visuel. <strong>Autorisez le son uniquement si vous le souhaitez.</strong></p></div>
+   <div class="example-canvas"><canvas id="ex4"></canvas></div>
+   <div class="btnrow">
+    <button class="btn purple" id="soundBtn">Activer le son</button>
+    <button class="btn alt" id="beatBtn">Ajouter un battement</button>
+   </div>
+   <div class="control"><label>Intensité <output id="o4">0.25</output></label><input id="c4" type="range" min=".05" max=".7" step=".05" value=".25"></div>
+  </article>
+ </div>
+</div>
+</section>
+
+<section id="laboratoire">
+<div class="container">
+ <div class="section-head"><div class="kicker">30 min</div><div><h2>Laboratoire libre : faites votre propre règle.</h2><p>Choisissez un niveau. Vous pouvez rester sur les curseurs : <strong>modifier une seule chose est déjà coder</strong>.</p></div></div>
+ <div class="experiment">
+  <div class="exp-top">
+   <div><strong>NIVEAU DE DÉPART</strong></div>
+   <div class="levels">
+    <button class="level active" data-level="beginner">Débutant</button>
+    <button class="level" data-level="intermediate">Intermédiaire</button>
+    <button class="level" data-level="curious">Curieux</button>
+   </div>
+   <p id="levelHelp" class="note">Débutant : changez couleurs, taille et nombre. Cherchez une combinaison qui vous plaît.</p>
+  </div>
+  <div class="exp-grid">
+   <div class="editor">
+    <label for="codeEditor"><strong>Votre code</strong></label>
+    <textarea id="codeEditor" spellcheck="false" aria-label="Éditeur de code JavaScript"></textarea>
+    <div class="btnrow" style="margin-top:10px">
+      <button class="btn purple" id="runCode">▶ Exécuter</button>
+      <button class="btn alt" id="resetCode">Réinitialiser</button>
+      <button class="btn alt" id="copyCode">Copier</button>
+      <button class="btn alt" id="downloadCode">Télécharger le code</button>
+    </div>
+    <p class="note">Les commentaires <code>//</code> expliquent le rôle des lignes. Modifiez d'abord les nombres ou couleurs entre guillemets.</p>
+   </div>
+   <div class="preview"><canvas id="labCanvas"></canvas><p class="note">Astuce : cliquez dans cette zone pour créer une interaction. Bougez la souris et observez.</p></div>
+  </div>
+ </div>
+</div>
+</section>
+
+<section id="lexique">
+<div class="container">
+ <div class="section-head"><div class="kicker">Lexique</div><div><h2>Les mots qui font moins peur quand on les voit en action.</h2><p>Cliquez sur un terme pour afficher une définition courte.</p></div></div>
+ <div class="glossary" id="glossary">
+  <button class="term" data-term="canvas">canvas</button>
+  <button class="term" data-term="algorithme">algorithme</button>
+  <button class="term" data-term="generatif">génératif</button>
+  <button class="term" data-term="variable">variable</button>
+  <button class="term" data-term="fonction">fonction</button>
+  <button class="term" data-term="boucle">boucle</button>
+  <button class="term" data-term="aleatoire">aléatoire</button>
+  <button class="term" data-term="interaction">interaction</button>
+  <button class="term" data-term="frame">frame</button>
+  <button class="term" data-term="bibliotheque">bibliothèque</button>
+ </div>
+ <div id="definition" class="definition" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="continuer">
+<div class="container">
+ <div class="section-head"><div class="kicker">Pour continuer</div><div><h2>Quelques portes d'entrée, gratuites ou accessibles.</h2><p>Pas besoin de tout apprendre. Choisissez un outil, reproduisez un exemple, puis changez une règle.</p></div></div>
+ <div class="resources">
+  <article class="resource"><span class="tag">OUTIL</span><h3><a href="https://p5js.org/" target="_blank" rel="noopener">p5.js</a></h3><p>Une bibliothèque JavaScript conçue pour apprendre à coder en créant des images, animations et interactions.</p></article>
+  <article class="resource"><span class="tag">COMMUNAUTÉ</span><h3><a href="https://openprocessing.org/" target="_blank" rel="noopener">OpenProcessing</a></h3><p>Une communauté où découvrir, exécuter et remixer de nombreuses créations de creative coding.</p></article>
+  <article class="resource"><span class="tag">COMMUNAUTÉ</span><h3><a href="https://codepen.io/" target="_blank" rel="noopener">CodePen</a></h3><p>Un bac à sable web pratique pour tester HTML, CSS et JavaScript et partager ses expériences.</p></article>
+  <article class="resource"><span class="tag">TUTORIELS</span><h3><a href="https://thecodingtrain.com/" target="_blank" rel="noopener">The Coding Train</a></h3><p>Des tutoriels très visuels et progressifs, notamment autour de p5.js et des algorithmes créatifs.</p></article>
+  <article class="resource"><span class="tag">RÉFÉRENCE</span><h3><a href="https://www.generativehut.com/" target="_blank" rel="noopener">Generative Design</a></h3><p>Pour explorer les principes de design génératif et les liens entre règles, formes et variations.</p></article>
+  <article class="resource"><span class="tag">OUTIL</span><h3><a href="https://processing.org/" target="_blank" rel="noopener">Processing</a></h3><p>L'environnement historique qui a popularisé l'apprentissage du code par la création graphique.</p></article>
+  <article class="resource"><span class="tag">OUTIL · 3D</span><h3><a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a></h3><p>Une bibliothèque JavaScript pour créer des scènes 3D interactives dans le navigateur, à partir de WebGL.</p></article>
+  <article class="resource"><span class="tag">RÉFÉRENCE · SHADERS</span><h3><a href="https://fragcoord.xyz/" target="_blank" rel="noopener">fragcoord.xyz</a></h3><p>Des explications visuelles et interactives pour comprendre les shaders et la programmation graphique du pixel.</p></article>
+ </div>
+</div>
+</section>
+</main>
+
+<footer id="animateur">
+<div class="footer-grid">
+ <div>
+  <div class="eyebrow" style="color:#df4f91">FICHE ANIMATEUR</div>
+  <h2>Déroulé conseillé · 1h30</h2>
+  <div class="facilitator">
+   <p><strong>0–5 min · Accroche</strong><br>Projeter la mini-démo. Demander : « Est-ce une image ? Une animation ? Un programme ? » Laisser quelques hypothèses.</p>
+   <p><strong>5–10 min · Contexte</strong><br>Présenter très brièvement la frise. Insister sur l'idée de règles et de variations plutôt que sur l'histoire technique.</p>
+   <p><strong>10–25 min · Exploration</strong><br>Faire manipuler les 3 premiers exemples. Défi : chaque personne doit changer au moins deux paramètres et expliquer ce que cela produit.</p>
+   <p><strong>25–55 min · Création</strong><br>Passer au laboratoire. Encourager une stratégie simple : <em>changer → regarder → comparer → garder ou annuler</em>.</p>
+   <p><strong>55–75 min · Personnalisation</strong><br>Proposer un mini-défi : « Faites une création calme / chaotique / organique / géométrique / qui réagit à la souris. » Les participants peuvent copier ou télécharger leur code.</p>
+   <p><strong>75–85 min · Galerie</strong><br>Faire circuler les participants devant les écrans ou demander à quelques volontaires de montrer leur résultat. Valoriser les différences.</p>
+   <p><strong>85–90 min · Conclusion</strong><br>Revenir sur trois mots : <strong>règle, hasard, interaction</strong>. Montrer les ressources « Pour continuer ».</p>
+  </div>
+ </div>
+ <div>
+  <div class="eyebrow" style="color:#df4f91">POINTS D'ATTENTION</div>
+  <div class="facilitator">
+   <details open><summary>Pour les débutants</summary><p>Ne pas commencer par expliquer toute la syntaxe. Montrer d'abord un effet visuel, puis seulement la petite règle qui le produit.</p></details>
+   <details><summary>Si quelqu'un bloque</summary><p>Proposer de modifier un seul nombre. Une modification visible est déjà une expérience de programmation.</p></details>
+   <details><summary>Si le code ne fonctionne plus</summary><p>Cliquer sur « Réinitialiser », puis refaire une seule modification. Le but est de comprendre l'effet d'une règle, pas de mémoriser du code.</p></details>
+   <details><summary>Accessibilité</summary><p>Le contraste est renforcé, les boutons sont navigables au clavier et l'animation respecte la préférence système de réduction des mouvements.</p></details>
+  </div>
+ </div>
+</div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============================================================
+   CREATIVE CODING — ressource autonome
+   Tout est dessiné avec Canvas 2D et JavaScript natif :
+   aucun compte, aucune installation et aucune bibliothèque
+   externe ne sont nécessaires pour faire l'atelier.
+   ============================================================ */
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const TAU = Math.PI * 2;
+
+function fitCanvas(c){
+  const r=c.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2);
+  c.width=Math.max(1,r.width*d); c.height=Math.max(1,r.height*d);
+  const ctx=c.getContext("2d"); ctx.setTransform(d,0,0,d,0,0);
+  return {ctx,w:r.width,h:r.height};
+}
+function resizeAll(){ [$("#heroCanvas"),$("#ex1"),$("#ex2"),$("#ex3"),$("#ex4"),$("#labCanvas")].forEach(c=>fitCanvas(c)); }
+window.addEventListener("resize",resizeAll);
+
+/* ---------- Mini-démo d'accueil ---------- */
+const hero=$("#heroCanvas"); let ht=0;
+function heroDraw(){
+  const {ctx,w,h}=fitCanvas(hero); ht+=.008;
+  ctx.fillStyle="#07080b";ctx.fillRect(0,0,w,h);
+  for(let i=0;i<10;i++){
+    ctx.beginPath();
+    for(let x=-20;x<=w+20;x+=4){
+      const y=h*.5 + Math.sin(x*.012+i*.65+ht)*h*.13 + Math.sin(x*.025-i+ht*2)*h*.05;
+      if(x===-20)ctx.moveTo(x,y+i*1.5); else ctx.lineTo(x,y+i*1.5);
+    }
+    ctx.strokeStyle=`hsla(${220+i*15},75%,${58+i*2}%,.25)`;
+    ctx.lineWidth=1.2;ctx.stroke();
+  }
+  for(let i=0;i<350;i++){
+    const a=i*2.399+ht*2, rr=(i%17)*h/18, x=w/2+Math.cos(a)*rr, y=h/2+Math.sin(a)*rr*.65;
+    ctx.fillStyle=`hsla(${250+(i%70)*1.2},85%,65%,${.08+(i%8)/20})`;
+    ctx.fillRect(x,y,1.5,1.5);
+  }
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(heroDraw);
+}
+heroDraw();
+
+/* ---------- Exemples ---------- */
+let mouse={x:0,y:0,inside:false};
+function pointer(c){
+ c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.inside=true});
+ c.addEventListener("pointerleave",()=>mouse.inside=false);
+}
+["#ex1","#ex2","#ex3","#ex4","#labCanvas"].forEach(s=>pointer($(s)));
+
+let particles=[];
+function makeParticles(n,w,h){
+ particles=Array.from({length:n},(_,i)=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5),vy:(Math.random()-.5),r:1+Math.random()*2}));
+}
+function ex1Draw(t){
+ const c=$("#ex1"),{ctx,w,h}=fitCanvas(c),n=+$("#c1n").value,s=+$("#c1s").value,d=+$("#c1d").value,rnd=+$("#c1r").value/100;
+ if(particles.length!==n)makeParticles(n,w,h);
+ ctx.fillStyle="#080a0f";ctx.fillRect(0,0,w,h);
+ particles.forEach(p=>{
+   p.x+=p.vx*s;p.y+=p.vy*s;
+   if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+   if(Math.random()<rnd*.01){p.vx+=(Math.random()-.5)*.3;p.vy+=(Math.random()-.5)*.3}
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,TAU);ctx.fillStyle="#e7dff7";ctx.fill();
+ });
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+   const a=particles[i],b=particles[j],dx=a.x-b.x,dy=a.y-b.y,dd=Math.hypot(dx,dy);
+   if(dd<d){ctx.strokeStyle=`rgba(160,140,220,${(1-dd/d)*.38})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+ }
+ requestAnimationFrame(ex1Draw);
+}
+ex1Draw();
+
+function ex2Draw(t){
+ const c=$("#ex2"),{ctx,w,h}=fitCanvas(c),n=+$("#c2n").value,s=+$("#c2s").value,rot=+$("#c2r").value,v=+$("#c2v").value;
+ ctx.fillStyle="#07080b";ctx.fillRect(0,0,w,h);ctx.save();ctx.translate(w/2,h/2);ctx.globalCompositeOperation="screen";
+ for(let i=0;i<n;i++){
+   const a=i*rot+t*.001*v, rr=s*(.25+.75*i/n);
+   ctx.save();ctx.rotate(a);
+   ctx.beginPath();ctx.moveTo(-rr*.45,0);ctx.quadraticCurveTo(0,-rr*.9,rr*.55,0);ctx.quadraticCurveTo(0,rr*.9,-rr*.45,0);
+   ctx.strokeStyle=`hsla(${255+i*1.2},70%,65%,.18)`;ctx.lineWidth=1.2;ctx.stroke();ctx.restore();
+ }
+ ctx.restore();requestAnimationFrame(ex2Draw);
+}
+ex2Draw();
+
+function ex3Draw(t){
+ const c=$("#ex3"),{ctx,w,h}=fitCanvas(c),n=+$("#c3n").value,len=+$("#c3l").value,f=+$("#c3f").value,osc=+$("#c3o").value;
+ ctx.fillStyle="#080a0e";ctx.fillRect(0,0,w,h);
+ const mx=mouse.inside?mouse.x:w/2,my=mouse.inside?mouse.y:h/2;
+ for(let i=0;i<n;i++){
+   let y=h*(i+.5)/n; let x=0;ctx.beginPath();ctx.moveTo(0,y);
+   for(let k=0;k<len;k+=4){
+     const dx=mx-x,dy=my-y,dist=Math.max(20,Math.hypot(dx,dy));
+     const ang=Math.atan2(dy,dx)+f*(900/(dist*dist))*Math.sign(f||1)+Math.sin(t*.002+i*.15+k*.03)*osc*.03;
+     x+=Math.cos(ang)*4;y+=Math.sin(ang)*4;ctx.lineTo(x,y);
+     if(x>w)break;
+   }
+   ctx.strokeStyle=`hsla(${205+i*1.2},75%,68%,.18)`;ctx.lineWidth=1;ctx.stroke();
+ }
+ requestAnimationFrame(ex3Draw);
+}
+ex3Draw();
+
+/* Son : visualisation simple + WebAudio uniquement après clic */
+let audioCtx=null, master=null, pulses=[];
+function ex4Draw(t){
+ const c=$("#ex4"),{ctx,w,h}=fitCanvas(c);ctx.fillStyle="#07080b";ctx.fillRect(0,0,w,h);
+ pulses=pulses.filter(p=>t-p.t<1400);
+ pulses.forEach(p=>{const age=(t-p.t)/1400, r=age*Math.max(w,h)*.7;ctx.beginPath();ctx.arc(p.x,p.y,r,0,TAU);ctx.strokeStyle=`hsla(${p.h},85%,65%,${1-age})`;ctx.lineWidth=2;ctx.stroke()});
+ for(let x=0;x<w;x+=8){const y=h/2+Math.sin(x*.045+t*.002)*18;ctx.fillStyle=`hsla(${250+x/w*80},80%,65%,.5)`;ctx.fillRect(x,y,3,Math.abs(Math.sin(x*.1+t*.003))*70+3)}
+ requestAnimationFrame(ex4Draw);
+}
+ex4Draw();
+$("#beatBtn").addEventListener("click",()=>{
+ const c=$("#ex4"),r=c.getBoundingClientRect();pulses.push({x:Math.random()*r.width,y:Math.random()*r.height,t:performance.now(),h:250+Math.random()*90});
+ if(audioCtx){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=180+Math.random()*420;g.gain.setValueAtTime(+$("#c4").value,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.18);o.connect(g).connect(master);o.start();o.stop(audioCtx.currentTime+.2);}
+});
+$("#soundBtn").addEventListener("click",()=>{
+ if(!audioCtx){audioCtx=new AudioContext();master=audioCtx.createGain();master.gain.value=.15;master.connect(audioCtx.destination);$("#soundBtn").textContent="Son activé ✓"}
+ else if(audioCtx.state==="suspended")audioCtx.resume();
+});
+
+/* ---------- Liaison curseurs : valeurs visibles ---------- */
+$$("input[type=range]").forEach(i=>i.addEventListener("input",()=>{
+ const out=$("#o"+i.id.slice(1)); if(out)out.value=i.value;
+}));
+
+/* ---------- Laboratoire à niveaux ---------- */
+const presets={
+ beginner:`// DÉBUTANT : changez surtout les nombres et les couleurs.\n// Cette boucle répète la même forme plusieurs fois.\nctx.fillStyle = "#07080b";\nctx.fillRect(0, 0, canvas.width, canvas.height);\n\nconst nombre = 90;       // Combien de formes ?\nconst taille = 55;       // Taille des formes\nconst couleur = "#df4f91";\n\nctx.translate(canvas.width/2, canvas.height/2);\nfor (let i = 0; i < nombre; i++) {\n  const angle = i * 0.22 + time * 0.0004;\n  const rayon = i * 1.15;\n  const x = Math.cos(angle) * rayon;\n  const y = Math.sin(angle) * rayon;\n  ctx.fillStyle = couleur;\n  ctx.globalAlpha = 0.12 + i/nombre * 0.55;\n  ctx.beginPath();\n  ctx.arc(x, y, taille * (0.2 + i/nombre), 0, Math.PI*2);\n  ctx.fill();\n}\n`,
+ intermediate:`// INTERMÉDIAIRE : une règle de mouvement + une variable de couleur.\nctx.fillStyle = "#07080b";\nctx.fillRect(0, 0, canvas.width, canvas.height);\nconst nombre = 120;\nconst vitesse = 0.002;\nconst amplitude = 90;\n\nfor (let i = 0; i < nombre; i++) {\n  const angle = i * 0.18;\n  const rayon = 35 + i * 1.25;\n  const mouvement = Math.sin(time * vitesse + i * 0.13) * amplitude;\n  const x = canvas.width/2 + Math.cos(angle + mouvement*0.003) * rayon;\n  const y = canvas.height/2 + Math.sin(angle) * rayon + mouvement;\n  ctx.strokeStyle = "hsl(" + (220 + i*0.9) + ", 80%, 65%)";\n  ctx.globalAlpha = 0.28;\n  ctx.beginPath();\n  ctx.moveTo(canvas.width/2, canvas.height/2);\n  ctx.lineTo(x,y);\n  ctx.stroke();\n}\n`,
+ curious:`// CURIEUX : ici, vous pouvez écrire votre propre mini-algorithme.\n// Outils disponibles : ctx, canvas, mouse, time, params.\nctx.fillStyle = "#050608";\nctx.fillRect(0,0,canvas.width,canvas.height);\n\n// La souris devient un centre d'attraction.\nconst cx = mouse.x;\nconst cy = mouse.y;\nfor (let i=0; i<220; i++) {\n  const a = i * 0.35 + time * 0.001;\n  const r = 20 + i * 0.8;\n  const x = cx + Math.cos(a) * r;\n  const y = cy + Math.sin(a*1.07) * r * 0.55;\n  ctx.fillStyle = "hsl(" + (250+i*0.5) + ",80%,65%)";\n  ctx.globalAlpha = 0.18;\n  ctx.fillRect(x,y,2,2);\n}\n`
+};
+let currentLevel="beginner";
+const editor=$("#codeEditor"); editor.value=presets.beginner;
+const lab=$("#labCanvas"); let labMouse={x:0,y:0};
+lab.addEventListener("pointermove",e=>{const r=lab.getBoundingClientRect();labMouse.x=e.clientX-r.left;labMouse.y=e.clientY-r.top});
+lab.addEventListener("pointerdown",e=>{const r=lab.getBoundingClientRect();labMouse.x=e.clientX-r.left;labMouse.y=e.clientY-r.top});
+
+function runLab(){
+ const {ctx,w,h}=fitCanvas(lab); const code=editor.value;
+ try{
+   const fn=new Function("ctx","canvas","mouse","time","params",code);
+   ctx.save();fn(ctx,{width:w,height:h}, {x:labMouse.x,y:labMouse.y}, performance.now(), {});ctx.restore();
+ }catch(err){
+   ctx.fillStyle="#090a0d";ctx.fillRect(0,0,w,h);ctx.fillStyle="#ffb6c1";ctx.font="14px monospace";ctx.fillText("Erreur : "+err.message,15,30);
+ }
+}
+function labLoop(t){
+ const {ctx,w,h}=fitCanvas(lab);ctx.save();
+ try{new Function("ctx","canvas","mouse","time","params",editor.value)(ctx,{width:w,height:h}, {x:labMouse.x,y:labMouse.y},t,{});}
+ catch(err){ctx.fillStyle="#090a0d";ctx.fillRect(0,0,w,h);ctx.fillStyle="#ffb6c1";ctx.font="14px monospace";ctx.fillText("Erreur : "+err.message,15,30);}
+ ctx.restore();requestAnimationFrame(labLoop);
+}
+requestAnimationFrame(labLoop);
+
+$$(".level").forEach(b=>b.addEventListener("click",()=>{
+ currentLevel=b.dataset.level; $$(".level").forEach(x=>x.classList.toggle("active",x===b));editor.value=presets[currentLevel];
+ $("#levelHelp").textContent={
+ beginner:"Débutant : changez couleurs, taille et nombre. Cherchez une combinaison qui vous plaît.",
+ intermediate:"Intermédiaire : modifiez une règle de mouvement ou la formule qui calcule une position.",
+ curious:"Curieux : écrivez ou transformez une boucle. Testez la souris, le temps et les fonctions mathématiques."
+ }[currentLevel];
+}));
+
+$("#runCode").addEventListener("click",()=>{runLab();toast("Code exécuté.")});
+$("#resetCode").addEventListener("click",()=>{editor.value=presets[currentLevel];toast("Exemple réinitialisé.")});
+$("#copyCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(editor.value);toast("Code copié dans le presse-papiers.");}catch(e){toast("Copie non disponible : sélectionnez le code manuellement.");}});
+$("#downloadCode").addEventListener("click",()=>{
+ const js=`// CREATIVE CODING — création de l'atelier THEMA\n// Code généré depuis la ressource de la Médiathèque Jacques Baumel.\n\n${editor.value}\n`;
+ const blob=new Blob([js],{type:"text/javascript"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="ma-creation-creative-coding.js";a.click();URL.revokeObjectURL(url);toast("Fichier JavaScript préparé.");
+});
+
+/* ---------- Lexique ---------- */
+const defs={
+ canvas:["Canvas","Une surface de dessin dans une page web. JavaScript peut y placer des points, lignes, formes, images ou couleurs.","Exemple : ctx.fillRect(10,10,30,30) dessine un carré."],
+ algorithme:["Algorithme","Une suite de règles ou d'étapes permettant d'obtenir un résultat.","Exemple : « répéter 100 fois → avancer → tourner »."],
+ generatif:["Génératif","Qui est produit par un système de règles pouvant créer des variations.","Exemple : une fleur différente à chaque clic grâce au hasard."],
+ variable:["Variable","Une boîte qui porte une valeur que l'on peut changer ou réutiliser.","Exemple : const taille = 50."],
+ fonction:["Fonction","Un bloc d'instructions auquel on peut donner un nom et que l'on peut réutiliser.","Exemple : dessinerCercle(x,y) peut dessiner un cercle à plusieurs endroits."],
+ boucle:["Boucle","Une instruction qui répète une action.","Exemple : for (...) { ... } répète le contenu entre les accolades."],
+ aleatoire:["Aléatoire","Une valeur choisie au hasard. Le hasard permet d'obtenir des résultats inattendus.","Exemple : Math.random() donne un nombre compris entre 0 et 1."],
+ interaction:["Interaction","Une réponse du programme à une action de la personne : souris, clavier, clic, son, etc.","Exemple : changer la couleur quand la souris passe sur une forme."],
+ frame:["Frame","Une image d'une animation. Une animation est souvent fabriquée en redessinant la scène de nombreuses fois par seconde.","Exemple : 60 frames par seconde donne un mouvement fluide."],
+ bibliotheque:["Bibliothèque","Un ensemble de fonctions déjà écrites qui facilite une tâche.","Exemple : p5.js ajoute des outils pratiques pour dessiner et interagir."]
+};
+$$(".term").forEach(b=>b.addEventListener("click",()=>{
+ const d=defs[b.dataset.term];$("#definition").innerHTML=`<strong>${d[0]}</strong> — ${d[1]}<br><span class="small">${d[2]}</span>`;$("#definition").classList.add("open");
+}));
+
+/* ---------- Toast ---------- */
+function toast(t){const x=$("#toast");x.textContent=t;x.style.display="block";clearTimeout(window.__toast);window.__toast=setTimeout(()=>x.style.display="none",2200)}
+</script>
+</body>
+</html>

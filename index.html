@@ -1,488 +1,571 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Creative Coding — Atelier THEMA</title>
+<title>Remonter le temps — Atelier THEMA, Journées européennes du patrimoine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#10151b; --muted:#5c6670; --paper:#f7f5f0; --card:#fff;
-  --line:#d9d8d3; --violet:#6751a4; --pink:#df4f91; --blue:#3c65a8;
-  --cyan:#42a6bd; --orange:#e79a3b; --soft:#ece8f5; --dark:#111318;
+  --bg:#ffffff; --surface:#f6f0e4; --surface-2:#ebe1cd;
+  --ink:#10262b; --muted:#485a5e; --line:#d8cdb8;
+  --pink:#d4155a; --cyan:#0b7f8f; --orange:#c1580f; --sepia:#8a6a3e;
+  --band-r:#ececec; --band-r-ink:#1c2a2d;
+  --g1:#c2a473; --g2:#8b6b3d; --g3:#2f5560; --g4:#d9782b;
+  --link:#0b6f7e; --night:#1f2b2a;
+  --map-land:#efe6d3; --map-street:#ffffff; --map-water:#a9d8de;
 }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1718; --surface:#152123; --surface-2:#1d2d30;
+    --ink:#f1e9d8; --muted:#a8b7b7; --line:#2b4144;
+    --pink:#ff5c96; --cyan:#42d8e7; --orange:#ffa15a; --sepia:#d3b485;
+    --band-r:#182527; --band-r-ink:#e5ddcc;
+    --g1:#e6c894; --g2:#c49a5c; --g3:#5fb1c2; --g4:#ffa15a;
+    --link:#5fdcea; --map-land:#1c2c2f; --map-street:#2c4246; --map-water:#1f5a66;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1718; --surface:#152123; --surface-2:#1d2d30;
+  --ink:#f1e9d8; --muted:#a8b7b7; --line:#2b4144;
+  --pink:#ff5c96; --cyan:#42d8e7; --orange:#ffa15a; --sepia:#d3b485;
+  --band-r:#182527; --band-r-ink:#e5ddcc;
+  --g1:#e6c894; --g2:#c49a5c; --g3:#5fb1c2; --g4:#ffa15a;
+  --link:#5fdcea; --map-land:#1c2c2f; --map-street:#2c4246; --map-water:#1f5a66;
+}
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.5}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-a{color:var(--violet)}
-:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-.topbar{background:#050608;color:#fff;padding:10px 5vw;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.brand{font-weight:800;letter-spacing:.06em}
-.badge{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
-.hero{padding:44px 5vw 34px;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;max-width:1300px;margin:auto}
-.eyebrow{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--violet);font-weight:800}
-h1{font-size:clamp(3.2rem,8vw,7rem);line-height:.82;letter-spacing:-.06em;margin:15px 0 22px;max-width:700px}
-h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1.05;letter-spacing:-.035em;margin:.2em 0 .5em}
-h3{margin:.2em 0 .5em}
-.lead{font-size:1.15rem;max-width:680px;color:#333b44}
-.welcome{background:#fff;border:1px solid var(--line);border-left:7px solid var(--pink);padding:18px 20px;border-radius:14px;margin-top:22px}
-.hero-canvas{background:#090a0d;border-radius:20px;min-height:330px;position:relative;overflow:hidden;box-shadow:0 18px 50px #0002}
-canvas{display:block;width:100%;height:100%}
-.demo-label{position:absolute;left:16px;bottom:14px;color:#fff;background:#000a;padding:7px 10px;border-radius:999px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
-.container{width:min(1200px,90vw);margin:auto}
-.nav{position:sticky;top:0;z-index:20;background:#f7f5f0eF;backdrop-filter:blur(12px);border-block:1px solid var(--line);padding:8px 5vw}
-.nav-inner{display:flex;gap:8px;overflow:auto;white-space:nowrap}
-.nav a{color:var(--ink);text-decoration:none;padding:8px 11px;border-radius:999px;font-size:.9rem}
-.nav a:hover{background:#fff}
-section{padding:58px 0}
-.section-head{display:grid;grid-template-columns:.3fr 1fr;gap:35px;align-items:start;margin-bottom:26px}
-.kicker{font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.75rem;color:var(--muted)}
-.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.time-card,.artist,.example,.experiment,.lexicon-card,.resource,.facilitator{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.time-card strong{display:block;font-size:1.35rem;color:var(--violet);margin-bottom:6px}
-.artists{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
-.artist{min-height:180px;position:relative;overflow:hidden}
-.artist:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;right:-30px;bottom:-40px;background:radial-gradient(circle,#df4f91aa,transparent 68%)}
-.artist:nth-child(2):after{background:radial-gradient(circle,#3c65a8aa,transparent 68%)}
-.artist:nth-child(3):after{background:radial-gradient(circle,#6751a4aa,transparent 68%)}
-.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:.72rem;color:var(--muted);margin-bottom:9px}
-.examples{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.example{display:grid;grid-template-columns:1fr;gap:12px}
-.example-canvas{height:260px;background:#0b0d11;border-radius:12px;overflow:hidden}
-.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.control{background:#f3f1ed;border-radius:10px;padding:9px 11px}
-.control label{display:flex;justify-content:space-between;font-size:.82rem}
-input[type=range]{width:100%;accent-color:var(--violet)}
-.btnrow{display:flex;flex-wrap:wrap;gap:8px}
-.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:9px 13px;border-radius:9px;font-weight:700}
-.btn.alt{background:#fff;color:var(--ink);border-color:var(--line)}
-.btn.purple{background:var(--violet);border-color:var(--violet)}
-.experiment{background:#101318;color:#f7f7f7;border:none;padding:0;overflow:hidden}
-.exp-top{padding:22px;border-bottom:1px solid #ffffff1a}
-.levels{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.level{background:#222730;color:#fff;border:1px solid #ffffff22;padding:8px 12px;border-radius:999px}
-.level.active{background:var(--pink);border-color:var(--pink)}
-.exp-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:0}
-.editor{padding:20px;background:#0b0d11}
-textarea{width:100%;min-height:390px;resize:vertical;background:#07080a;color:#e7e7e7;border:1px solid #ffffff25;border-radius:10px;padding:15px;font-family:Consolas,Monaco,monospace;font-size:.9rem;line-height:1.45;tab-size:2}
-.preview{padding:20px;background:#171a20}
-#labCanvas{width:100%;height:390px;background:#050608;border-radius:10px}
-.note{font-size:.85rem;color:#b9c0c8}
-.glossary{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
-.term{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px;text-align:left;color:var(--ink);font-weight:700}
-.term:hover{border-color:var(--violet)}
-.definition{display:none;margin-top:14px;padding:15px;background:#f0edf8;border-radius:12px}
-.definition.open{display:block}
-.resources{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.resource a{font-weight:800}
-footer{background:#090a0c;color:#fff;padding:36px 5vw}
-.footer-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:30px}
-.facilitator{background:#171a20;color:#eee;border-color:#2a2f38}
-details summary{cursor:pointer;font-weight:800}
-.small{font-size:.85rem;color:var(--muted)}
-.editable{border-bottom:1px dashed currentColor;cursor:text}
-.toast{position:fixed;right:18px;bottom:18px;background:#111;color:#fff;padding:12px 15px;border-radius:10px;display:none;z-index:50}
-@media(max-width:850px){
- .hero,.exp-grid,.section-head{grid-template-columns:1fr}
- .timeline,.artists,.examples,.resources{grid-template-columns:1fr}
- .glossary{grid-template-columns:repeat(2,1fr)}
- .hero-canvas{min-height:270px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.display{font-family:"Bricolage Grotesque","Figtree",system-ui,sans-serif}
+a{color:var(--link);text-underline-offset:.18em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+p{margin:0 0 1em;max-width:66ch}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+
+/* Bandeau */
+.band{display:flex;align-items:stretch;background:#000}
+.band-l{background:#000;color:#fff;font:800 clamp(1.35rem,3.6vw,2.4rem)/1 "Bricolage Grotesque",sans-serif;padding:1.1rem clamp(1rem,4vw,2.4rem);white-space:nowrap}
+.band-r{flex:1;background:var(--band-r);color:var(--band-r-ink);display:flex;align-items:center;padding:.6rem clamp(.8rem,3vw,2rem);font-size:clamp(.78rem,1.6vw,1.05rem);line-height:1.3}
+.band-r strong{font-weight:700}
+
+/* Hero */
+.hero{padding-top:clamp(2rem,6vw,4.5rem)}
+h1{margin:0 0 clamp(1.4rem,3vw,2.4rem);font-weight:800;font-size:clamp(3.1rem,13.2vw,10.6rem);line-height:.88;letter-spacing:-.025em;text-transform:uppercase;color:var(--sepia)}
+h1 span{display:block}
+@supports (background-clip:text) or (-webkit-background-clip:text){
+  h1{background:linear-gradient(100deg,var(--g1) 0%,var(--g2) 32%,var(--g3) 68%,var(--g4) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 }
-@media(max-width:520px){
- h1{font-size:3.5rem}.controls{grid-template-columns:1fr}.glossary{grid-template-columns:1fr}
+
+/* Comparateur avant / après */
+.cmp-fig{margin:0}
+.cmp{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize}
+.cmp .scene{position:absolute;inset:0}
+.cmp svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cmp .before{clip-path:inset(0 50% 0 0)}
+.cmp .handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;transform:translateX(-50%);pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.cmp .knob{position:absolute;top:50%;left:50%;width:46px;height:46px;border-radius:50%;background:#fff;color:#10262b;transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.cmp .tag{position:absolute;bottom:.8rem;padding:.3rem .7rem;font:700 .85rem/1.2 "Figtree",sans-serif;color:#fff;background:rgba(16,38,43,.78);pointer-events:none}
+.cmp .tag.l{left:.8rem}
+.cmp .tag.r{right:.8rem}
+.cmp input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.cmp:focus-within{outline:3px solid var(--pink);outline-offset:3px}
+.cmp-fig figcaption{font-size:.9rem;color:var(--muted);margin-top:.6rem}
+
+/* Date */
+.when{padding:clamp(1.6rem,4vw,2.6rem) 0 0}
+.tagline{font-size:clamp(1rem,2.2vw,1.4rem);max-width:none;margin:0 0 .5rem;color:var(--ink)}
+.date{font:800 clamp(2rem,6.4vw,4.6rem)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:0;color:var(--ink)}
+.hours{font:500 clamp(1.15rem,2.8vw,2rem)/1.2 "Bricolage Grotesque",sans-serif;margin:.4rem 0 0}
+.jump{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:2rem 0 0;padding:1rem 0 0;border-top:2px solid var(--ink);font-weight:700}
+.jump a{color:var(--ink);text-decoration:none;border-bottom:3px solid var(--pink)}
+.jump a:hover{border-color:var(--cyan)}
+
+/* Sections */
+section.block{padding:clamp(3rem,7vw,5.5rem) 0}
+section.block.panel{background:var(--surface)}
+h2{font-weight:800;font-size:clamp(1.8rem,4.4vw,3rem);line-height:1.05;letter-spacing:-.015em;margin:0 0 1.2rem;max-width:20ch}
+h3{font-weight:800;font-size:1.25rem;line-height:1.2;margin:0 0 .35rem}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:start}
+.lead{font-size:1.2rem}
+
+.practical{margin:0;border-top:4px solid var(--ink)}
+.practical div{padding:.9rem 0;border-bottom:1px solid var(--line)}
+.practical dt{font-weight:700;font-size:.95rem;color:var(--muted)}
+.practical dd{margin:0;font-weight:500}
+
+/* Historypin: notions */
+.notions{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,3vw,2.2rem);margin:2rem 0 3rem}
+.notion{padding-left:1rem;border-left:5px solid var(--c)}
+.notion p{margin:0;color:var(--muted)}
+.n-pin{--c:var(--pink)} .n-coll{--c:var(--cyan)} .n-tour{--c:var(--orange)}
+
+/* Carte de démonstration */
+.demo-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.demo-head h3{font-size:1.5rem;margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:.4rem}
+.filters button{font:700 .95rem/1 "Figtree",sans-serif;padding:.65rem 1rem;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.demo{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(1rem,3vw,2rem);align-items:stretch}
+.map{position:relative;aspect-ratio:600/380;border:2px solid var(--ink);overflow:hidden;background:var(--map-land)}
+.map svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.m-land{fill:var(--map-land)} .m-water{fill:var(--map-water)}
+.m-st{stroke:var(--map-street);stroke-width:9;fill:none;stroke-linecap:round}
+.pin{position:absolute;width:44px;height:56px;padding:0;border:0;background:none;color:var(--c);cursor:pointer;transform:translate(-50%,-100%);transform-origin:50% 100%;transition:transform .15s}
+.pin svg{display:block;width:100%;height:100%;overflow:visible}
+.pin path{fill:var(--c);fill-opacity:.2}
+.pin[aria-pressed="true"]{transform:translate(-50%,-100%) scale(1.18)}
+.pin[aria-pressed="true"] path{fill-opacity:.95}
+.pin.hide{display:none}
+.pin.archive{--c:var(--pink)} .pin.audio{--c:var(--orange)} .pin.today{--c:var(--cyan)}
+.fiche{border-top:4px solid var(--ink);padding-top:1rem}
+.fiche h4{font:800 1.5rem/1.15 "Bricolage Grotesque",sans-serif;margin:.1rem 0 .8rem}
+.fiche .kind{font-weight:700;color:var(--muted);font-size:.95rem}
+.fiche dl{margin:0 0 .9rem;display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;font-size:.98rem}
+.fiche dt{font-weight:700} .fiche dd{margin:0}
+.fiche p{margin:0}
+.demo-note{font-size:.9rem;color:var(--muted);margin-top:.8rem}
+
+/* Pas à pas */
+.steps{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:4.2rem 1fr;gap:1rem;padding:1.4rem 0;border-top:1px solid var(--line);counter-increment:s}
+.steps li::before{content:counter(s);font:800 3rem/1 "Bricolage Grotesque",sans-serif;color:var(--pink)}
+.steps li:nth-child(2n)::before{color:var(--cyan)}
+.steps li:nth-child(3n)::before{color:var(--orange)}
+.steps p{margin:0;max-width:62ch;color:var(--muted)}
+.steps h3{color:var(--ink)}
+
+/* Patrimoine */
+.reasons{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem clamp(1.5rem,5vw,4rem);margin-top:2rem}
+.reasons h3{border-top:4px solid var(--ink);padding-top:.8rem}
+.reasons p{margin:0;color:var(--muted)}
+
+/* Astuces */
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,3vw,2.2rem);margin:2rem 0 0}
+.tips div{border-top:4px solid var(--sepia);padding-top:.8rem}
+.tips p{margin:0;color:var(--muted)}
+.care{margin-top:3rem;padding:1.4rem 1.6rem;background:var(--surface);border-left:6px solid var(--orange)}
+.care h3{margin-bottom:.4rem}
+.care p{margin:0}
+
+.more ul{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.6rem}
+
+/* Pied de page */
+footer{background:var(--night);color:#e8efee;padding:2.2rem 0}
+footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:1rem 2.4rem;align-items:center}
+footer .ville{font:800 1.5rem/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em}
+footer .ville small{display:block;font:500 .8rem/1.3 "Figtree",sans-serif;letter-spacing:.02em;opacity:.8;margin-top:.3rem}
+footer p{margin:0;max-width:none;font-size:.98rem;line-height:1.55}
+footer strong{font-size:1.1rem}
+footer a{color:#8fe9f2}
+
+@media (max-width:820px){
+  .two,.demo,.reasons{grid-template-columns:1fr}
+  .notions,.tips{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+  .steps li{grid-template-columns:3rem 1fr}
+  .steps li::before{font-size:2.4rem}
+  .cmp{aspect-ratio:4/3}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .pin{transition:none}
+}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="brand">ATELIER THEMA · MÉDIATHÈQUE JACQUES BAUMEL</div>
-  <div class="badge">CODE · CRÉE · IMAGINE</div>
+
+<header class="band">
+  <div class="band-l">Atelier THEMA</div>
+  <div class="band-r"><span>à l’occasion des <strong>journées européennes du patrimoine</strong></span></div>
 </header>
 
 <main>
-<section class="hero" id="accueil">
-  <div>
-    <div class="eyebrow">Programmation créative · 1h30 · sans prérequis</div>
-    <h1>CREATIVE<br>CODING</h1>
-    <p class="lead">Et si le code ne servait pas seulement à faire fonctionner une machine, mais à <strong>dessiner, bouger, écouter et jouer</strong> ? Ici, on expérimente sans chercher la « bonne réponse ».</p>
-    <div class="welcome">
-      <strong>Bienvenue à la Médiathèque Jacques Baumel !</strong>
-      <div id="welcomeText">Pendant cet atelier, vous allez transformer quelques règles simples en une création qui vous ressemble. Cliquez, modifiez, recommencez : l'erreur fait partie du jeu.</div>
+<section class="hero wrap" aria-labelledby="titre">
+  <h1 id="titre"><span>Remonter</span><span>le temps</span></h1>
+
+  <figure class="cmp-fig">
+    <div class="cmp" id="cmp">
+      <div id="sceneAfter" class="scene"></div>
+      <div id="sceneBefore" class="scene before"></div>
+      <span class="tag l">Avant, vers 1925</span>
+      <span class="tag r">Aujourd’hui</span>
+      <div class="handle" id="handle"><div class="knob" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="position:static;width:26px;height:26px"><path d="M9 6 3 13l6 7M17 6l6 7-6 7"/></svg>
+      </div></div>
+      <input type="range" id="range" min="0" max="100" value="50" aria-label="Curseur avant / après : faites glisser pour passer de la rue d’hier à celle d’aujourd’hui">
+    </div>
+    <figcaption>Glissez le curseur pour passer d’hier à aujourd’hui. Illustration réalisée pour cette page.</figcaption>
+  </figure>
+
+  <div class="when">
+    <p class="tagline">Photo d’archive + même angle aujourd’hui = avant/après qui dit tout, en un regard</p>
+    <p class="date">samedi 19 septembre 2026</p>
+    <p class="hours">de 15h à 16h30 aux ateliers multimédia</p>
+    <nav class="jump" aria-label="Sur cette page">
+      <a href="#atelier">L’atelier</a>
+      <a href="#historypin">Historypin, c’est quoi ?</a>
+      <a href="#pas-a-pas">Pas à pas</a>
+      <a href="#patrimoine">Pourquoi les Journées du patrimoine</a>
+      <a href="#astuces">Astuces</a>
+    </nav>
+  </div>
+</section>
+
+<section class="block" id="atelier">
+  <div class="wrap two">
+    <div>
+      <h2>Redonner à une rue son visage d’hier</h2>
+      <p class="lead">Une rue change en quelques décennies : commerces, façades, voitures, passants. Le patrimoine, c’est aussi cela.</p>
+      <p>Pendant cet atelier, nous partons d’une photographie d’archive, retrouvons le lieu et l’angle exacts où elle a été prise, puis refaisons la photo aujourd’hui. Les deux images sont ensuite réunies sur une carte en ligne grâce à <strong>Historypin</strong>.</p>
+      <p>Le résultat est un avant/après que l’on comprend d’un coup d’œil, que l’on peut partager, commenter et compléter avec ses propres souvenirs.</p>
+    </div>
+    <dl class="practical">
+      <div><dt>Quand</dt><dd>Samedi 19 septembre 2026, de 15h à 16h30</dd></div>
+      <div><dt>Où</dt><dd>Ateliers multimédia, médiathèque Jacques Baumel<br>15-21 boulevard du Maréchal Foch, 92500 Rueil-Malmaison</dd></div>
+      <div><dt>Outil</dt><dd>Historypin, plateforme gratuite de cartographie de la mémoire locale</dd></div>
+      <div><dt>Renseignements</dt><dd><a href="tel:+33147145454">01 47 14 54 54</a> (accueil)<br><a href="https://mediatheque-rueilmalmaison.fr" rel="noopener">mediatheque-rueilmalmaison.fr</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="block panel" id="historypin">
+  <div class="wrap">
+    <h2>Historypin, la carte où l’on épingle l’histoire</h2>
+    <div class="two">
+      <div>
+        <p class="lead">Historypin est une archive en ligne participative : chacun peut y déposer des photos, des vidéos, des enregistrements sonores et des souvenirs, et les placer sur une carte, à l’endroit et à la date où ils se rapportent.</p>
+      </div>
+      <div>
+        <p>Le site est né en 2009-2010 à l’initiative de l’association britannique Shift, en collaboration avec Google. Son idée de départ : sortir les photos des boîtes de rangement pour que la mémoire des lieux devienne visible de tous. Il est aujourd’hui porté par l’organisation à but non lucratif Shift Collective.</p>
+      </div>
+    </div>
+
+    <div class="notions">
+      <div class="notion n-pin">
+        <h3>L’épingle</h3>
+        <p>Une photo, une vidéo, un son ou un texte, posé sur la carte à un endroit précis et rattaché à une date.</p>
+      </div>
+      <div class="notion n-coll">
+        <h3>La collection</h3>
+        <p>Un ensemble d’épingles réunies autour d’un thème : un quartier, un commerce, une époque, un événement.</p>
+      </div>
+      <div class="notion n-tour">
+        <h3>La visite</h3>
+        <p>Un parcours qui enchaîne des épingles dans l’ordre choisi, pour raconter un lieu pas à pas.</p>
+      </div>
+    </div>
+
+    <div class="demo-head">
+      <h3>Essayez : cliquez sur une épingle</h3>
+      <div class="filters" role="group" aria-label="Filtrer par époque">
+        <button type="button" data-f="all" aria-pressed="true">Toutes les époques</button>
+        <button type="button" data-f="archive" aria-pressed="false">Archives</button>
+        <button type="button" data-f="today" aria-pressed="false">Aujourd’hui</button>
+      </div>
+    </div>
+    <div class="demo">
+      <div class="map" id="map">
+        <svg class="bg" viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true">
+          <rect class="m-land" width="600" height="380"/>
+          <path class="m-water" d="M-10 292 C110 246 226 326 344 288 S524 226 620 268 L620 330 C520 290 402 350 330 342 S108 300 -10 350Z"/>
+          <g class="m-st">
+            <path d="M0 118H600M0 196H600M0 40H600M92 0V380M252 0V380M424 0V380M520 0V380M0 70L600 178"/>
+          </g>
+        </svg>
+      </div>
+      <div class="fiche" id="fiche" aria-live="polite"></div>
+    </div>
+    <p class="demo-note">Exemple fictif, conçu pour montrer le principe : sur Historypin, chaque épingle affiche son média, sa date, son lieu et son récit, et la carte peut se filtrer par période.</p>
+  </div>
+</section>
+
+<section class="block" id="pas-a-pas">
+  <div class="wrap">
+    <h2>Comment ça marche, pas à pas</h2>
+    <p class="lead">Historypin s’utilise depuis un navigateur web, sur ordinateur comme sur smartphone. Voici le fil de l’atelier, et celui que vous pourrez reproduire chez vous.</p>
+    <ol class="steps">
+      <li><div>
+        <h3>Créer un compte gratuit</h3>
+        <p>L’inscription se fait sur historypin.org. Elle permet ensuite d’enregistrer des épingles et de les ranger dans des collections.</p>
+      </div></li>
+      <li><div>
+        <h3>Explorer la carte</h3>
+        <p>On cherche par lieu, thème, mot-clé ou date. Chaque vignette sur la carte est une épingle : un document accompagné de sa description et de ses mots-clés.</p>
+      </div></li>
+      <li><div>
+        <h3>Choisir et numériser une photo d’archive</h3>
+        <p>Une carte postale, une photo de famille, un cliché de fonds d’archives. On peut la scanner ou simplement la photographier avec un smartphone, puis noter la date (même approximative) et le lieu.</p>
+      </div></li>
+      <li><div>
+        <h3>Épingler la photo à la bonne adresse</h3>
+        <p>On place l’image sur la carte, on lui donne un titre, une date, une description, des mots-clés, puis on l’enregistre dans une collection.</p>
+      </div></li>
+      <li><div>
+        <h3>Refaire la photo aujourd’hui</h3>
+        <p>On retrouve le point de vue de l’archive et on photographie la même scène. Historypin a aussi popularisé la superposition d’une ancienne photo sur la vue actuelle de Google Street View, avec un curseur de transparence pour passer de l’une à l’autre, quand le lieu est couvert.</p>
+      </div></li>
+      <li><div>
+        <h3>Partager et faire vivre la collection</h3>
+        <p>Les épingles se parcourent comme une visite guidée. D’autres personnes peuvent commenter, corriger une localisation ou ajouter leurs propres souvenirs : la carte s’enrichit avec le temps.</p>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block panel" id="patrimoine">
+  <div class="wrap">
+    <h2>Un outil à découvrir pendant les Journées européennes du patrimoine</h2>
+    <p class="lead">Les Journées du patrimoine invitent à regarder autrement ce que l’on croise tous les jours. Historypin prolonge ce regard une fois la journée terminée.</p>
+    <div class="reasons">
+      <div>
+        <h3>Le patrimoine, c’est aussi la rue</h3>
+        <p>Pas seulement les monuments : une devanture, une place, un angle d’immeuble racontent la vie d’un quartier. L’avant/après rend ces changements visibles.</p>
+      </div>
+      <div>
+        <h3>Une mémoire qui se partage</h3>
+        <p>Les habitants gardent des photos et des souvenirs que les archives n’ont pas. Historypin les place sur la même carte que ceux des institutions culturelles.</p>
+      </div>
+      <div>
+        <h3>Un regard qui compare</h3>
+        <p>Deux images du même endroit, à un siècle d’écart, suffisent à faire discuter : qu’est-ce qui a disparu, qu’est-ce qui est resté ?</p>
+      </div>
+      <div>
+        <h3>Apprendre en faisant, ensemble</h3>
+        <p>Le projet est né d’une démarche entre générations. Chacun apporte sa connaissance du lieu, l’autre son aisance avec l’outil.</p>
+      </div>
     </div>
   </div>
-  <div class="hero-canvas" aria-label="Démonstration automatique de creative coding">
-    <canvas id="heroCanvas"></canvas><div class="demo-label">mini-démo automatique</div>
-  </div>
 </section>
 
-<nav class="nav" aria-label="Navigation de l'atelier">
- <div class="nav-inner">
-  <a href="#histoire">01 · Histoire</a><a href="#exemples">02 · Découvrir</a><a href="#laboratoire">03 · Expérimenter</a><a href="#lexique">04 · Lexique</a><a href="#continuer">05 · Continuer</a><a href="#animateur">06 · Animateur</a>
- </div>
-</nav>
-
-<section id="histoire">
-<div class="container">
- <div class="section-head"><div class="kicker">5 min</div><div><h2>Une idée simple : donner des règles à une machine… puis voir ce qui arrive.</h2>
- <p>Dans les années 1960, des artistes et chercheurs commencent à utiliser les ordinateurs pour produire des formes, des tracés et des compositions à partir d'instructions mathématiques. L'ordinateur devient peu à peu un outil de création, pas seulement de calcul.</p></div></div>
- <div class="timeline">
-  <div class="time-card"><strong>1960s</strong><b>Premiers dessins algorithmiques</b><br><span class="small">Plotters, géométrie, hasard et premiers programmes artistiques.</span></div>
-  <div class="time-card"><strong>1980–2000</strong><b>Ordinateurs personnels</b><br><span class="small">Graphisme, multimédia, démos, musique et art numérique se développent.</span></div>
-  <div class="time-card"><strong>2001–2010</strong><b>Processing</b><br><span class="small">Un environnement pensé pour apprendre à coder en créant des images, animations et interactions.</span></div>
-  <div class="time-card"><strong>2010–2025</strong><b>Le code devient matière</b><br><span class="small">p5.js, Three.js, communautés open source, web, data art, installations, performances et IA générative élargissent le terrain.</span></div>
- </div>
- <div class="artists">
-  <article class="artist"><span class="tag">ARTISTE · CODE · CORPS</span><h3>Zach Lieberman</h3><p>Il explore le dessin, le mouvement et l'interaction : le code devient un instrument pour observer et transformer le geste.</p></article>
-  <article class="artist"><span class="tag">ARTISTE · NATURE · GÉNÉRATIF</span><h3>Sofia Crespo</h3><p>Ses images interrogent notre perception du vivant et mélangent biologie, imagination et techniques computationnelles.</p></article>
-  <article class="artist"><span class="tag">DATA · ESPACE · IMMERSION</span><h3>Refik Anadol</h3><p>Ses installations transforment de vastes ensembles de données en environnements visuels immersifs.</p></article>
- </div>
- <p class="small" style="margin-top:14px">À retenir : le creative coding n'est pas un style visuel unique. C'est une manière de créer en écrivant des règles, en observant le résultat et en ajustant les règles.</p>
-</div>
-</section>
-
-<section id="exemples">
-<div class="container">
- <div class="section-head"><div class="kicker">15 min</div><div><h2>Découvrir par l'expérience</h2><p>Chaque exemple est un petit laboratoire. Déplacez les curseurs avant de lire l'explication : votre œil comprend souvent avant les mots.</p></div></div>
- <div class="examples">
-  <article class="example">
-   <div><span class="tag">01 · GÉNÉRATIF</span><h3>Constellation</h3><p>Des points se déplacent et se relient lorsqu'ils se rapprochent. Le même principe peut produire des cartes, des réseaux ou des paysages abstraits.</p></div>
-   <div class="example-canvas"><canvas id="ex1"></canvas></div>
-   <div class="controls">
-    <div class="control"><label>Nombre <output id="o1n">55</output></label><input id="c1n" type="range" min="10" max="120" value="55"></div>
-    <div class="control"><label>Vitesse <output id="o1s">1</output></label><input id="c1s" type="range" min="0" max="3" step=".1" value="1"></div>
-    <div class="control"><label>Distance <output id="o1d">95</output></label><input id="c1d" type="range" min="30" max="180" value="95"></div>
-    <div class="control"><label>Hasard <output id="o1r">50</output></label><input id="c1r" type="range" min="0" max="100" value="50"></div>
-   </div>
-  </article>
-
-  <article class="example">
-   <div><span class="tag">02 · RÉPÉTITION</span><h3>Rosace vivante</h3><p>Une même forme est répétée en tournant légèrement à chaque fois. Changer une règle minuscule peut transformer complètement l'ensemble.</p></div>
-   <div class="example-canvas"><canvas id="ex2"></canvas></div>
-   <div class="controls">
-    <div class="control"><label>Répétitions <output id="o2n">80</output></label><input id="c2n" type="range" min="10" max="160" value="80"></div>
-    <div class="control"><label>Taille <output id="o2s">80</output></label><input id="c2s" type="range" min="20" max="140" value="80"></div>
-    <div class="control"><label>Rotation <output id="o2r">0.12</output></label><input id="c2r" type="range" min=".01" max=".4" step=".01" value=".12"></div>
-    <div class="control"><label>Vitesse <output id="o2v">1</output></label><input id="c2v" type="range" min="0" max="3" step=".1" value="1"></div>
-   </div>
-  </article>
-
-  <article class="example">
-   <div><span class="tag">03 · SOURIS</span><h3>Champ magnétique</h3><p>La souris devient une force invisible. Les lignes sont attirées ou repoussées : l'interaction fait partie de la composition.</p></div>
-   <div class="example-canvas"><canvas id="ex3"></canvas></div>
-   <div class="controls">
-    <div class="control"><label>Force <output id="o3f">1</output></label><input id="c3f" type="range" min="-2" max="2" step=".1" value="1"></div>
-    <div class="control"><label>Lignes <output id="o3n">90</output></label><input id="c3n" type="range" min="20" max="180" value="90"></div>
-    <div class="control"><label>Longueur <output id="o3l">90</output></label><input id="c3l" type="range" min="30" max="150" value="90"></div>
-    <div class="control"><label>Oscillation <output id="o3o">2</output></label><input id="c3o" type="range" min="0" max="6" step=".1" value="2"></div>
-   </div>
-  </article>
-
-  <article class="example">
-   <div><span class="tag">04 · SON</span><h3>Le rythme dessine</h3><p>Un son très simple est généré par le navigateur. Chaque clic ajoute une impulsion et crée un motif visuel. <strong>Autorisez le son uniquement si vous le souhaitez.</strong></p></div>
-   <div class="example-canvas"><canvas id="ex4"></canvas></div>
-   <div class="btnrow">
-    <button class="btn purple" id="soundBtn">Activer le son</button>
-    <button class="btn alt" id="beatBtn">Ajouter un battement</button>
-   </div>
-   <div class="control"><label>Intensité <output id="o4">0.25</output></label><input id="c4" type="range" min=".05" max=".7" step=".05" value=".25"></div>
-  </article>
- </div>
-</div>
-</section>
-
-<section id="laboratoire">
-<div class="container">
- <div class="section-head"><div class="kicker">30 min</div><div><h2>Laboratoire libre : faites votre propre règle.</h2><p>Choisissez un niveau. Vous pouvez rester sur les curseurs : <strong>modifier une seule chose est déjà coder</strong>.</p></div></div>
- <div class="experiment">
-  <div class="exp-top">
-   <div><strong>NIVEAU DE DÉPART</strong></div>
-   <div class="levels">
-    <button class="level active" data-level="beginner">Débutant</button>
-    <button class="level" data-level="intermediate">Intermédiaire</button>
-    <button class="level" data-level="curious">Curieux</button>
-   </div>
-   <p id="levelHelp" class="note">Débutant : changez couleurs, taille et nombre. Cherchez une combinaison qui vous plaît.</p>
-  </div>
-  <div class="exp-grid">
-   <div class="editor">
-    <label for="codeEditor"><strong>Votre code</strong></label>
-    <textarea id="codeEditor" spellcheck="false" aria-label="Éditeur de code JavaScript"></textarea>
-    <div class="btnrow" style="margin-top:10px">
-      <button class="btn purple" id="runCode">▶ Exécuter</button>
-      <button class="btn alt" id="resetCode">Réinitialiser</button>
-      <button class="btn alt" id="copyCode">Copier</button>
-      <button class="btn alt" id="downloadCode">Télécharger le code</button>
+<section class="block" id="astuces">
+  <div class="wrap">
+    <h2>Bien retrouver le même angle</h2>
+    <p class="lead">Refaire une photo ancienne s’appelle la rephotographie. On n’a pas besoin d’une copie parfaite : l’essentiel est de reconnaître le lieu.</p>
+    <div class="tips">
+      <div>
+        <h3>Cherchez un repère</h3>
+        <p>Un clocher, l’angle d’un immeuble, un lampadaire ou une fenêtre qui n’ont pas bougé : un seul point commun aide à cadrer.</p>
+      </div>
+      <div>
+        <h3>Placez-vous au même endroit</h3>
+        <p>Reculez, avancez, changez de trottoir. Gardez l’appareil à hauteur d’yeux, comme le photographe d’autrefois.</p>
+      </div>
+      <div>
+        <h3>Comparez à l’écran</h3>
+        <p>Regardez l’archive à côté de votre cadrage, ajustez, puis refaites la photo. Certaines reprises sont presque identiques, d’autres montrent simplement le même lieu.</p>
+      </div>
     </div>
-    <p class="note">Les commentaires <code>//</code> expliquent le rôle des lignes. Modifiez d'abord les nombres ou couleurs entre guillemets.</p>
-   </div>
-   <div class="preview"><canvas id="labCanvas"></canvas><p class="note">Astuce : cliquez dans cette zone pour créer une interaction. Bougez la souris et observez.</p></div>
+    <div class="care">
+      <h3>Avant de publier</h3>
+      <p>Ce que l’on épingle est visible par les autres. Publiez des photos dont vous détenez les droits ou qui sont libres de droits, indiquez leur source, et évitez de mettre en ligne des personnes reconnaissables sans leur accord.</p>
+    </div>
   </div>
- </div>
-</div>
 </section>
 
-<section id="lexique">
-<div class="container">
- <div class="section-head"><div class="kicker">Lexique</div><div><h2>Les mots qui font moins peur quand on les voit en action.</h2><p>Cliquez sur un terme pour afficher une définition courte.</p></div></div>
- <div class="glossary" id="glossary">
-  <button class="term" data-term="canvas">canvas</button>
-  <button class="term" data-term="algorithme">algorithme</button>
-  <button class="term" data-term="generatif">génératif</button>
-  <button class="term" data-term="variable">variable</button>
-  <button class="term" data-term="fonction">fonction</button>
-  <button class="term" data-term="boucle">boucle</button>
-  <button class="term" data-term="aleatoire">aléatoire</button>
-  <button class="term" data-term="interaction">interaction</button>
-  <button class="term" data-term="frame">frame</button>
-  <button class="term" data-term="bibliotheque">bibliothèque</button>
- </div>
- <div id="definition" class="definition" aria-live="polite"></div>
-</div>
-</section>
-
-<section id="continuer">
-<div class="container">
- <div class="section-head"><div class="kicker">Pour continuer</div><div><h2>Quelques portes d'entrée, gratuites ou accessibles.</h2><p>Pas besoin de tout apprendre. Choisissez un outil, reproduisez un exemple, puis changez une règle.</p></div></div>
- <div class="resources">
-  <article class="resource"><span class="tag">OUTIL</span><h3><a href="https://p5js.org/" target="_blank" rel="noopener">p5.js</a></h3><p>Une bibliothèque JavaScript conçue pour apprendre à coder en créant des images, animations et interactions.</p></article>
-  <article class="resource"><span class="tag">COMMUNAUTÉ</span><h3><a href="https://openprocessing.org/" target="_blank" rel="noopener">OpenProcessing</a></h3><p>Une communauté où découvrir, exécuter et remixer de nombreuses créations de creative coding.</p></article>
-  <article class="resource"><span class="tag">COMMUNAUTÉ</span><h3><a href="https://codepen.io/" target="_blank" rel="noopener">CodePen</a></h3><p>Un bac à sable web pratique pour tester HTML, CSS et JavaScript et partager ses expériences.</p></article>
-  <article class="resource"><span class="tag">TUTORIELS</span><h3><a href="https://thecodingtrain.com/" target="_blank" rel="noopener">The Coding Train</a></h3><p>Des tutoriels très visuels et progressifs, notamment autour de p5.js et des algorithmes créatifs.</p></article>
-  <article class="resource"><span class="tag">RÉFÉRENCE</span><h3><a href="https://www.generativehut.com/" target="_blank" rel="noopener">Generative Design</a></h3><p>Pour explorer les principes de design génératif et les liens entre règles, formes et variations.</p></article>
-  <article class="resource"><span class="tag">OUTIL</span><h3><a href="https://processing.org/" target="_blank" rel="noopener">Processing</a></h3><p>L'environnement historique qui a popularisé l'apprentissage du code par la création graphique.</p></article>
-  <article class="resource"><span class="tag">OUTIL · 3D</span><h3><a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a></h3><p>Une bibliothèque JavaScript pour créer des scènes 3D interactives dans le navigateur, à partir de WebGL.</p></article>
-  <article class="resource"><span class="tag">RÉFÉRENCE · SHADERS</span><h3><a href="https://fragcoord.xyz/" target="_blank" rel="noopener">fragcoord.xyz</a></h3><p>Des explications visuelles et interactives pour comprendre les shaders et la programmation graphique du pixel.</p></article>
- </div>
-</div>
+<section class="block panel more" id="aller-plus-loin">
+  <div class="wrap">
+    <h2>Aller plus loin</h2>
+    <ul>
+      <li><a href="https://www.historypin.org/" rel="noopener">historypin.org</a> : explorer les collections et créer un compte gratuit</li>
+      <li><a href="https://www.about.historypin.org/services" rel="noopener">about.historypin.org</a> : formations et accompagnement proposés par l’équipe Historypin</li>
+      <li><a href="https://en.wikipedia.org/wiki/Historypin" rel="noopener">Historypin sur Wikipédia</a> (en anglais) : histoire du projet</li>
+    </ul>
+  </div>
 </section>
 </main>
 
-<footer id="animateur">
-<div class="footer-grid">
- <div>
-  <div class="eyebrow" style="color:#df4f91">FICHE ANIMATEUR</div>
-  <h2>Déroulé conseillé · 1h30</h2>
-  <div class="facilitator">
-   <p><strong>0–5 min · Accroche</strong><br>Projeter la mini-démo. Demander : « Est-ce une image ? Une animation ? Un programme ? » Laisser quelques hypothèses.</p>
-   <p><strong>5–10 min · Contexte</strong><br>Présenter très brièvement la frise. Insister sur l'idée de règles et de variations plutôt que sur l'histoire technique.</p>
-   <p><strong>10–25 min · Exploration</strong><br>Faire manipuler les 3 premiers exemples. Défi : chaque personne doit changer au moins deux paramètres et expliquer ce que cela produit.</p>
-   <p><strong>25–55 min · Création</strong><br>Passer au laboratoire. Encourager une stratégie simple : <em>changer → regarder → comparer → garder ou annuler</em>.</p>
-   <p><strong>55–75 min · Personnalisation</strong><br>Proposer un mini-défi : « Faites une création calme / chaotique / organique / géométrique / qui réagit à la souris. » Les participants peuvent copier ou télécharger leur code.</p>
-   <p><strong>75–85 min · Galerie</strong><br>Faire circuler les participants devant les écrans ou demander à quelques volontaires de montrer leur résultat. Valoriser les différences.</p>
-   <p><strong>85–90 min · Conclusion</strong><br>Revenir sur trois mots : <strong>règle, hasard, interaction</strong>. Montrer les ressources « Pour continuer ».</p>
+<footer>
+  <div class="wrap">
+    <div class="ville">Rueil<br>Malmaison<small>Pôle Culture</small></div>
+    <div>
+      <p><strong>PÔLE CULTURE</strong></p>
+      <p>Médiathèque Jacques BAUMEL, 15-21 boulevard du Maréchal Foch, 92500 Rueil-Malmaison</p>
+      <p>Tél. accueil : <a href="tel:+33147145454">01 47 14 54 54</a> – <a href="https://mediatheque-rueilmalmaison.fr" rel="noopener">mediatheque-rueilmalmaison.fr</a> – <a href="https://www.facebook.com/mediathequerueil" rel="noopener">facebook.com/mediathequerueil</a></p>
+    </div>
   </div>
- </div>
- <div>
-  <div class="eyebrow" style="color:#df4f91">POINTS D'ATTENTION</div>
-  <div class="facilitator">
-   <details open><summary>Pour les débutants</summary><p>Ne pas commencer par expliquer toute la syntaxe. Montrer d'abord un effet visuel, puis seulement la petite règle qui le produit.</p></details>
-   <details><summary>Si quelqu'un bloque</summary><p>Proposer de modifier un seul nombre. Une modification visible est déjà une expérience de programmation.</p></details>
-   <details><summary>Si le code ne fonctionne plus</summary><p>Cliquer sur « Réinitialiser », puis refaire une seule modification. Le but est de comprendre l'effet d'une règle, pas de mémoriser du code.</p></details>
-   <details><summary>Accessibilité</summary><p>Le contraste est renforcé, les boutons sont navigables au clavier et l'animation respecte la préférence système de réduction des mouvements.</p></details>
-  </div>
- </div>
-</div>
 </footer>
 
-<div class="toast" id="toast" role="status"></div>
-
 <script>
-/* ============================================================
-   CREATIVE CODING — ressource autonome
-   Tout est dessiné avec Canvas 2D et JavaScript natif :
-   aucun compte, aucune installation et aucune bibliothèque
-   externe ne sont nécessaires pour faire l'atelier.
-   ============================================================ */
-
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-const TAU = Math.PI * 2;
-
-function fitCanvas(c){
-  const r=c.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2);
-  c.width=Math.max(1,r.width*d); c.height=Math.max(1,r.height*d);
-  const ctx=c.getContext("2d"); ctx.setTransform(d,0,0,d,0,0);
-  return {ctx,w:r.width,h:r.height};
-}
-function resizeAll(){ [$("#heroCanvas"),$("#ex1"),$("#ex2"),$("#ex3"),$("#ex4"),$("#labCanvas")].forEach(c=>fitCanvas(c)); }
-window.addEventListener("resize",resizeAll);
-
-/* ---------- Mini-démo d'accueil ---------- */
-const hero=$("#heroCanvas"); let ht=0;
-function heroDraw(){
-  const {ctx,w,h}=fitCanvas(hero); ht+=.008;
-  ctx.fillStyle="#07080b";ctx.fillRect(0,0,w,h);
-  for(let i=0;i<10;i++){
-    ctx.beginPath();
-    for(let x=-20;x<=w+20;x+=4){
-      const y=h*.5 + Math.sin(x*.012+i*.65+ht)*h*.13 + Math.sin(x*.025-i+ht*2)*h*.05;
-      if(x===-20)ctx.moveTo(x,y+i*1.5); else ctx.lineTo(x,y+i*1.5);
+(function(){
+  /* ---------- Scène avant / après (SVG généré, même géométrie, deux palettes) ---------- */
+  var Z0=0.7, ZF=14;
+  function P(L,h,Z){return [400+L/Z, 200+(180-h)/Z];}
+  function f(n){return Math.round(n*10)/10;}
+  function pts(a){return a.map(function(p){return f(p[0])+','+f(p[1]);}).join(' ');}
+  function poly(a,fill,extra){return '<polygon points="'+pts(a)+'" fill="'+fill+'" '+(extra||'')+'/>';}
+  function wall(side,z1,z2,h1,h2){var L=side*400;return [P(L,h1,z1),P(L,h1,z2),P(L,h2,z2),P(L,h2,z1)];}
+  function ground(l1,l2,z1,z2){return [P(l1,0,z1),P(l2,0,z1),P(l2,0,z2),P(l1,0,z2)];}
+  function pin(x,y,color,sc){
+    return '<g transform="translate('+f(x)+' '+f(y)+') scale('+sc+')" style="filter:drop-shadow(0 0 5px '+color+')"><path d="M0 0C-9-15-15-21-15-31A15 15 0 1 1 15-31C15-21 9-15 0 0Z" fill="none" stroke="'+color+'" stroke-width="3.2"/><circle cy="-31" r="5" fill="none" stroke="'+color+'" stroke-width="3.2"/></g>';
+  }
+  function person(L,Z,o){
+    var p=P(L,0,Z), s=1/Z, g='<g transform="translate('+f(p[0])+' '+f(p[1])+') scale('+f(s*100)/100+')">';
+    if(o.coat){
+      g+='<path d="M-22 0L-17-135H17L22 0Z" fill="'+o.body+'"/>';
+    }else{
+      g+='<rect x="-12" y="-72" width="24" height="72" fill="'+o.legs+'"/><path d="M-19-72L-14-138H14L19-72Z" fill="'+o.body+'"/>';
     }
-    ctx.strokeStyle=`hsla(${220+i*15},75%,${58+i*2}%,.25)`;
-    ctx.lineWidth=1.2;ctx.stroke();
+    g+='<circle cy="-152" r="13" fill="'+o.head+'"/>';
+    if(o.hat){g+='<ellipse cy="-160" rx="24" ry="6" fill="'+o.body+'"/><rect x="-12" y="-176" width="24" height="17" rx="4" fill="'+o.body+'"/>';}
+    if(o.phone){g+='<rect x="14" y="-124" width="11" height="19" rx="2" fill="#8fe9f2"/>';}
+    return g+'</g>';
   }
-  for(let i=0;i<350;i++){
-    const a=i*2.399+ht*2, rr=(i%17)*h/18, x=w/2+Math.cos(a)*rr, y=h/2+Math.sin(a)*rr*.65;
-    ctx.fillStyle=`hsla(${250+(i%70)*1.2},85%,65%,${.08+(i%8)/20})`;
-    ctx.fillRect(x,y,1.5,1.5);
+  function carAfter(L,Z,col){
+    var p=P(L,0,Z);
+    return '<g transform="translate('+f(p[0])+' '+f(p[1])+') scale('+f(100/Z)/100+')"><rect x="-95" y="-64" width="190" height="44" rx="14" fill="'+col+'"/><path d="M-70-64L-56-102H56L70-64Z" fill="'+col+'"/><path d="M-52-68L-42-96H42L52-68Z" fill="#12222a"/><rect x="-90" y="-56" width="28" height="11" rx="3" fill="#e0333f"/><rect x="62" y="-56" width="28" height="11" rx="3" fill="#e0333f"/><rect x="-95" y="-30" width="190" height="12" fill="#16262c"/><rect x="-20" y="-46" width="40" height="15" fill="#e8e4d0"/><rect x="-80" y="-24" width="26" height="24" rx="6" fill="#0f1a1e"/><rect x="54" y="-24" width="26" height="24" rx="6" fill="#0f1a1e"/></g>';
   }
-  if(!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(heroDraw);
-}
-heroDraw();
+  function carBefore(L,Z){
+    var p=P(L,0,Z), d='#2a2317';
+    return '<g transform="translate('+f(p[0])+' '+f(p[1])+') scale('+f(100/Z)/100+')"><rect x="-82" y="-80" width="164" height="52" rx="7" fill="'+d+'"/><rect x="-62" y="-146" width="124" height="70" rx="12" fill="'+d+'"/><rect x="-48" y="-136" width="96" height="40" rx="4" fill="#a08a62"/><circle cx="0" cy="-54" r="22" fill="none" stroke="#120e07" stroke-width="7"/><rect x="-92" y="-32" width="184" height="9" fill="#120e07"/><circle cx="-66" cy="-20" r="21" fill="#1c160c"/><circle cx="66" cy="-20" r="21" fill="#1c160c"/><circle cx="-66" cy="-20" r="9" fill="#6d5a3a"/><circle cx="66" cy="-20" r="9" fill="#6d5a3a"/></g>';
+  }
 
-/* ---------- Exemples ---------- */
-let mouse={x:0,y:0,inside:false};
-function pointer(c){
- c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.inside=true});
- c.addEventListener("pointerleave",()=>mouse.inside=false);
-}
-["#ex1","#ex2","#ex3","#ex4","#labCanvas"].forEach(s=>pointer($(s)));
+  function scene(mode){
+    var b=mode==='before';
+    var c=b?{sky1:'#f1e4c6',sky2:'#d6c097',far:'#dcc9a1',wallL:'#b29669',wallR:'#c6ab80',roof:'#7b6342',cornice:'#dccaa2',win:'#4d3d28',winLit:'#4d3d28',frame:'#e6d5ae',shop:'#43341f',shopLit:'#7a6440',rail:'#3d301d',road:'#a08762',side:'#bda680',lamp:'#2f2416',glow:'#fff1c8',cross:'rgba(240,226,190,.6)'}
+           :{sky1:'#f7c17b',sky2:'#5f9fc0',far:'#e6b58a',wallL:'#d3b284',wallR:'#e5c99d',roof:'#5c6b78',cornice:'#f1dcb3',win:'#37556a',winLit:'#ffd27a',frame:'#f6e7c5',shop:'#1d2e35',shopLit:'#ffcf7a',rail:'#22323a',road:'#39454f',side:'#8b9097',lamp:'#1a272d',glow:'#ffd98a',cross:'rgba(255,255,255,.78)'};
+    var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+(b?'Illustration d’une rue haussmannienne vers 1925, en sépia, avec passants en chapeau et automobile ancienne':'Illustration de la même rue aujourd’hui, en couleur, avec voiture moderne et épingles de carte')+'">';
+    s+='<defs><linearGradient id="sky-'+mode+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c.sky1+'"/><stop offset="1" stop-color="'+c.sky2+'"/></linearGradient>'
+      +'<radialGradient id="vig-'+mode+'" cx=".5" cy=".5" r=".78"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="'+(b?'#2a1c08':'#0b1a22')+'" stop-opacity="'+(b?.55:.35)+'"/></radialGradient>'
+      +'<radialGradient id="mist-'+mode+'" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+      +(b?'<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .22  0 0 0 0 .15  0 0 0 0 .06  0 0 0 .9 -.28"/></filter>':'')
+      +'</defs>';
+    s+='<rect width="800" height="450" fill="url(#sky-'+mode+')"/>';
+    s+=poly([P(-400,0,ZF),P(400,0,ZF),P(400,420,ZF),P(-400,420,ZF)],c.far);
+    s+=poly(ground(-400,400,Z0,ZF),c.side);
+    s+=poly(ground(-290,290,Z0,ZF),c.road);
+    if(b){[1,1.2,1.45,1.75,2.1,2.6,3.3,4.3,6,9].forEach(function(z){var a=P(-290,0,z),e=P(290,0,z);s+='<line x1="'+f(a[0])+'" y1="'+f(a[1])+'" x2="'+f(e[0])+'" y2="'+f(e[1])+'" stroke="rgba(40,26,8,.16)" stroke-width="1.4"/>';});}
+    for(var i=0;i<8;i++){var l=-280+i*70;s+=poly(ground(l,l+36,1.5,1.85),c.cross);}
 
-let particles=[];
-function makeParticles(n,w,h){
- particles=Array.from({length:n},(_,i)=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5),vy:(Math.random()-.5),r:1+Math.random()*2}));
-}
-function ex1Draw(t){
- const c=$("#ex1"),{ctx,w,h}=fitCanvas(c),n=+$("#c1n").value,s=+$("#c1s").value,d=+$("#c1d").value,rnd=+$("#c1r").value/100;
- if(particles.length!==n)makeParticles(n,w,h);
- ctx.fillStyle="#080a0f";ctx.fillRect(0,0,w,h);
- particles.forEach(p=>{
-   p.x+=p.vx*s;p.y+=p.vy*s;
-   if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
-   if(Math.random()<rnd*.01){p.vx+=(Math.random()-.5)*.3;p.vy+=(Math.random()-.5)*.3}
-   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,TAU);ctx.fillStyle="#e7dff7";ctx.fill();
- });
- for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
-   const a=particles[i],b=particles[j],dx=a.x-b.x,dy=a.y-b.y,dd=Math.hypot(dx,dy);
-   if(dd<d){ctx.strokeStyle=`rgba(160,140,220,${(1-dd/d)*.38})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
- }
- requestAnimationFrame(ex1Draw);
-}
-ex1Draw();
+    [-1,1].forEach(function(side){
+      s+=poly(wall(side,Z0,ZF,0,420),side<0?c.wallL:c.wallR);
+      s+=poly(wall(side,Z0,ZF,350,420),c.roof);
+      [[126,136],[213,225],[289,297],[350,358]].forEach(function(r){s+=poly(wall(side,Z0,ZF,r[0],r[1]),c.cornice);});
+      s+=poly(wall(side,Z0,ZF,225,247),c.rail,'fill-opacity=".45"');
+      s+=poly(wall(side,Z0,ZF,225,229),c.rail);
+      var awn=b?['#3d301e','#8c7754']:['#14535c','#8a2b3a','#c67a2a'];
+      for(var j=0;j<12;j++){
+        var z1=0.8+j*0.85, z2=z1+0.68;
+        s+=poly(wall(side,z1,z2,0,88),c.shop);
+        if(b? (j%2===0) : ((j+(side>0?1:0))%2===0)){s+=poly(wall(side,z1+0.08,z2-0.08,6,72),c.shopLit,b?'':'fill-opacity=".85"');}
+        s+=poly(wall(side,z1-0.02,z2+0.02,88,104),awn[j%awn.length]);
+      }
+      var rows=[[140,208],[236,283],[298,342]];
+      for(var k=0;k<19;k++){
+        var a1=0.86+k*0.4, a2=a1+0.22;
+        rows.forEach(function(r,ri){
+          var lit=!b && ((k*5+ri*3+(side>0?1:0))%4===0);
+          s+=poly(wall(side,a1,a2,r[0],r[1]),lit?c.winLit:c.win,'stroke="'+c.frame+'" stroke-width="'+f(1.6/a1)+'"');
+        });
+      }
+      for(var m=0;m<8;m++){var d1=1.1+m*0.85;s+=poly(wall(side,d1,d1+0.3,362,398),c.win,'stroke="'+c.frame+'" stroke-width="'+f(1.4/d1)+'"');}
+    });
 
-function ex2Draw(t){
- const c=$("#ex2"),{ctx,w,h}=fitCanvas(c),n=+$("#c2n").value,s=+$("#c2s").value,rot=+$("#c2r").value,v=+$("#c2v").value;
- ctx.fillStyle="#07080b";ctx.fillRect(0,0,w,h);ctx.save();ctx.translate(w/2,h/2);ctx.globalCompositeOperation="screen";
- for(let i=0;i<n;i++){
-   const a=i*rot+t*.001*v, rr=s*(.25+.75*i/n);
-   ctx.save();ctx.rotate(a);
-   ctx.beginPath();ctx.moveTo(-rr*.45,0);ctx.quadraticCurveTo(0,-rr*.9,rr*.55,0);ctx.quadraticCurveTo(0,rr*.9,-rr*.45,0);
-   ctx.strokeStyle=`hsla(${255+i*1.2},70%,65%,.18)`;ctx.lineWidth=1.2;ctx.stroke();ctx.restore();
- }
- ctx.restore();requestAnimationFrame(ex2Draw);
-}
-ex2Draw();
+    s+='<ellipse cx="400" cy="196" rx="70" ry="42" fill="url(#mist-'+mode+')"/>';
 
-function ex3Draw(t){
- const c=$("#ex3"),{ctx,w,h}=fitCanvas(c),n=+$("#c3n").value,len=+$("#c3l").value,f=+$("#c3f").value,osc=+$("#c3o").value;
- ctx.fillStyle="#080a0e";ctx.fillRect(0,0,w,h);
- const mx=mouse.inside?mouse.x:w/2,my=mouse.inside?mouse.y:h/2;
- for(let i=0;i<n;i++){
-   let y=h*(i+.5)/n; let x=0;ctx.beginPath();ctx.moveTo(0,y);
-   for(let k=0;k<len;k+=4){
-     const dx=mx-x,dy=my-y,dist=Math.max(20,Math.hypot(dx,dy));
-     const ang=Math.atan2(dy,dx)+f*(900/(dist*dist))*Math.sign(f||1)+Math.sin(t*.002+i*.15+k*.03)*osc*.03;
-     x+=Math.cos(ang)*4;y+=Math.sin(ang)*4;ctx.lineTo(x,y);
-     if(x>w)break;
-   }
-   ctx.strokeStyle=`hsla(${205+i*1.2},75%,68%,.18)`;ctx.lineWidth=1;ctx.stroke();
- }
- requestAnimationFrame(ex3Draw);
-}
-ex3Draw();
+    var items=[];
+    [[-1,1.6],[1,2.6],[-1,3.8],[1,5.5],[-1,8],[1,10.5]].forEach(function(l){
+      var a=P(l[0]*340,0,l[1]), t=P(l[0]*340,215,l[1]), w=f(8/l[1]);
+      var g='<line x1="'+f(a[0])+'" y1="'+f(a[1])+'" x2="'+f(t[0])+'" y2="'+f(t[1])+'" stroke="'+c.lamp+'" stroke-width="'+w+'" stroke-linecap="round"/>'
+        +'<circle cx="'+f(t[0])+'" cy="'+f(t[1])+'" r="'+f(52/l[1])+'" fill="'+c.glow+'" fill-opacity="'+(b?.16:.3)+'"/>'
+        +'<circle cx="'+f(t[0])+'" cy="'+f(t[1])+'" r="'+f(15/l[1])+'" fill="'+c.glow+'" stroke="'+c.lamp+'" stroke-width="'+f(3/l[1])+'"/>';
+      items.push([l[1],g]);
+    });
+    if(b){
+      items.push([2.5,carBefore(-110,2.5)]);
+      items.push([6,carBefore(150,6)]);
+      var pc={legs:'#20190e',head:'#3b2e1a'};
+      [[-215,1.45,{coat:1,body:'#2a2216',head:pc.head,hat:1}],[-25,2.0,{body:'#2a2216',legs:pc.legs,head:pc.head,hat:1}],[45,2.9,{coat:1,body:'#332a1b',head:pc.head,hat:1}],[-160,3.4,{body:'#2a2216',legs:pc.legs,head:pc.head,hat:1}],[190,2.3,{body:'#2f2618',legs:pc.legs,head:pc.head,hat:1}],[135,4.2,{coat:1,body:'#2a2216',head:pc.head,hat:1}],[-60,5.2,{body:'#2a2216',legs:pc.legs,head:pc.head,hat:1}]].forEach(function(q){items.push([q[1],person(q[0],q[1],q[2])]);});
+    }else{
+      items.push([2.0,carAfter(120,2.0,'#1b6f7a')]);
+      items.push([5,carAfter(-130,5,'#c9cfd4')]);
+      [[-215,1.45,{body:'#e9e3d5',legs:'#25384a',head:'#c99a78'}],[-55,1.95,{body:'#25384a',legs:'#1c2a36',head:'#d8a984',phone:1}],[210,2.5,{body:'#d9534f',legs:'#2a3b4d',head:'#b98462'}],[-165,3.0,{body:'#3a6b52',legs:'#26313a',head:'#dcae8a'}],[60,3.9,{body:'#e8e3d5',legs:'#2b3c4e',head:'#c99a78'}],[-90,5.4,{body:'#5a6cae',legs:'#20303c',head:'#d8a984'}]].forEach(function(q){items.push([q[1],person(q[0],q[1],q[2])]);});
+    }
+    items.sort(function(x,y){return y[0]-x[0];});
+    items.forEach(function(it){s+=it[1];});
 
-/* Son : visualisation simple + WebAudio uniquement après clic */
-let audioCtx=null, master=null, pulses=[];
-function ex4Draw(t){
- const c=$("#ex4"),{ctx,w,h}=fitCanvas(c);ctx.fillStyle="#07080b";ctx.fillRect(0,0,w,h);
- pulses=pulses.filter(p=>t-p.t<1400);
- pulses.forEach(p=>{const age=(t-p.t)/1400, r=age*Math.max(w,h)*.7;ctx.beginPath();ctx.arc(p.x,p.y,r,0,TAU);ctx.strokeStyle=`hsla(${p.h},85%,65%,${1-age})`;ctx.lineWidth=2;ctx.stroke()});
- for(let x=0;x<w;x+=8){const y=h/2+Math.sin(x*.045+t*.002)*18;ctx.fillStyle=`hsla(${250+x/w*80},80%,65%,.5)`;ctx.fillRect(x,y,3,Math.abs(Math.sin(x*.1+t*.003))*70+3)}
- requestAnimationFrame(ex4Draw);
-}
-ex4Draw();
-$("#beatBtn").addEventListener("click",()=>{
- const c=$("#ex4"),r=c.getBoundingClientRect();pulses.push({x:Math.random()*r.width,y:Math.random()*r.height,t:performance.now(),h:250+Math.random()*90});
- if(audioCtx){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=180+Math.random()*420;g.gain.setValueAtTime(+$("#c4").value,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.18);o.connect(g).connect(master);o.start();o.stop(audioCtx.currentTime+.2);}
-});
-$("#soundBtn").addEventListener("click",()=>{
- if(!audioCtx){audioCtx=new AudioContext();master=audioCtx.createGain();master.gain.value=.15;master.connect(audioCtx.destination);$("#soundBtn").textContent="Son activé ✓"}
- else if(audioCtx.state==="suspended")audioCtx.resume();
-});
+    if(!b){
+      var path=[P(0,0,13),P(-70,0,6),P(-10,0,3.6),P(-100,0,2.4),P(-15,0,1.5)];
+      s+='<polyline points="'+pts(path)+'" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 9" stroke-linecap="round" opacity=".9"/>';
+      path.forEach(function(p,i){s+='<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="'+(i%2?5:4)+'" fill="'+(i%2?'#42d8e7':'#fff')+'"/>';});
+      var p1=P(-400,150,3.2), p2=P(400,240,2.2), p3=P(-10,0,3.6);
+      s+=pin(p1[0],p1[1]-26,'#ff2e7e',1.1)+pin(p2[0],p2[1],'#ff9a3c',1.2)+pin(p3[0],p3[1]-6,'#42d8e7',.9);
+    }
+    s+='<rect width="800" height="450" fill="url(#vig-'+mode+')"/>';
+    if(b){s+='<rect width="800" height="450" filter="url(#grain)" opacity=".55"/>';}
+    return s+'</svg>';
+  }
 
-/* ---------- Liaison curseurs : valeurs visibles ---------- */
-$$("input[type=range]").forEach(i=>i.addEventListener("input",()=>{
- const out=$("#o"+i.id.slice(1)); if(out)out.value=i.value;
-}));
+  document.getElementById('sceneBefore').innerHTML=scene('before');
+  document.getElementById('sceneAfter').innerHTML=scene('after');
 
-/* ---------- Laboratoire à niveaux ---------- */
-const presets={
- beginner:`// DÉBUTANT : changez surtout les nombres et les couleurs.\n// Cette boucle répète la même forme plusieurs fois.\nctx.fillStyle = "#07080b";\nctx.fillRect(0, 0, canvas.width, canvas.height);\n\nconst nombre = 90;       // Combien de formes ?\nconst taille = 55;       // Taille des formes\nconst couleur = "#df4f91";\n\nctx.translate(canvas.width/2, canvas.height/2);\nfor (let i = 0; i < nombre; i++) {\n  const angle = i * 0.22 + time * 0.0004;\n  const rayon = i * 1.15;\n  const x = Math.cos(angle) * rayon;\n  const y = Math.sin(angle) * rayon;\n  ctx.fillStyle = couleur;\n  ctx.globalAlpha = 0.12 + i/nombre * 0.55;\n  ctx.beginPath();\n  ctx.arc(x, y, taille * (0.2 + i/nombre), 0, Math.PI*2);\n  ctx.fill();\n}\n`,
- intermediate:`// INTERMÉDIAIRE : une règle de mouvement + une variable de couleur.\nctx.fillStyle = "#07080b";\nctx.fillRect(0, 0, canvas.width, canvas.height);\nconst nombre = 120;\nconst vitesse = 0.002;\nconst amplitude = 90;\n\nfor (let i = 0; i < nombre; i++) {\n  const angle = i * 0.18;\n  const rayon = 35 + i * 1.25;\n  const mouvement = Math.sin(time * vitesse + i * 0.13) * amplitude;\n  const x = canvas.width/2 + Math.cos(angle + mouvement*0.003) * rayon;\n  const y = canvas.height/2 + Math.sin(angle) * rayon + mouvement;\n  ctx.strokeStyle = "hsl(" + (220 + i*0.9) + ", 80%, 65%)";\n  ctx.globalAlpha = 0.28;\n  ctx.beginPath();\n  ctx.moveTo(canvas.width/2, canvas.height/2);\n  ctx.lineTo(x,y);\n  ctx.stroke();\n}\n`,
- curious:`// CURIEUX : ici, vous pouvez écrire votre propre mini-algorithme.\n// Outils disponibles : ctx, canvas, mouse, time, params.\nctx.fillStyle = "#050608";\nctx.fillRect(0,0,canvas.width,canvas.height);\n\n// La souris devient un centre d'attraction.\nconst cx = mouse.x;\nconst cy = mouse.y;\nfor (let i=0; i<220; i++) {\n  const a = i * 0.35 + time * 0.001;\n  const r = 20 + i * 0.8;\n  const x = cx + Math.cos(a) * r;\n  const y = cy + Math.sin(a*1.07) * r * 0.55;\n  ctx.fillStyle = "hsl(" + (250+i*0.5) + ",80%,65%)";\n  ctx.globalAlpha = 0.18;\n  ctx.fillRect(x,y,2,2);\n}\n`
-};
-let currentLevel="beginner";
-const editor=$("#codeEditor"); editor.value=presets.beginner;
-const lab=$("#labCanvas"); let labMouse={x:0,y:0};
-lab.addEventListener("pointermove",e=>{const r=lab.getBoundingClientRect();labMouse.x=e.clientX-r.left;labMouse.y=e.clientY-r.top});
-lab.addEventListener("pointerdown",e=>{const r=lab.getBoundingClientRect();labMouse.x=e.clientX-r.left;labMouse.y=e.clientY-r.top});
+  /* ---------- Curseur avant / après ---------- */
+  var cmp=document.getElementById('cmp'),
+      before=document.getElementById('sceneBefore'),
+      handle=document.getElementById('handle'),
+      range=document.getElementById('range'),
+      dragging=false, sweeping=true;
+  function setPos(v){
+    v=Math.max(0,Math.min(100,v));
+    before.style.clipPath='inset(0 '+(100-v)+'% 0 0)';
+    handle.style.left=v+'%';
+    range.value=Math.round(v);
+  }
+  function fromEvent(e){var r=cmp.getBoundingClientRect();return (e.clientX-r.left)/r.width*100;}
+  cmp.addEventListener('pointerdown',function(e){sweeping=false;dragging=true;cmp.setPointerCapture(e.pointerId);setPos(fromEvent(e));});
+  cmp.addEventListener('pointermove',function(e){if(dragging){setPos(fromEvent(e));}});
+  ['pointerup','pointercancel'].forEach(function(n){cmp.addEventListener(n,function(){dragging=false;});});
+  range.addEventListener('input',function(){sweeping=false;setPos(+range.value);});
+  range.addEventListener('keydown',function(){sweeping=false;});
 
-function runLab(){
- const {ctx,w,h}=fitCanvas(lab); const code=editor.value;
- try{
-   const fn=new Function("ctx","canvas","mouse","time","params",code);
-   ctx.save();fn(ctx,{width:w,height:h}, {x:labMouse.x,y:labMouse.y}, performance.now(), {});ctx.restore();
- }catch(err){
-   ctx.fillStyle="#090a0d";ctx.fillRect(0,0,w,h);ctx.fillStyle="#ffb6c1";ctx.font="14px monospace";ctx.fillText("Erreur : "+err.message,15,30);
- }
-}
-function labLoop(t){
- const {ctx,w,h}=fitCanvas(lab);ctx.save();
- try{new Function("ctx","canvas","mouse","time","params",editor.value)(ctx,{width:w,height:h}, {x:labMouse.x,y:labMouse.y},t,{});}
- catch(err){ctx.fillStyle="#090a0d";ctx.fillRect(0,0,w,h);ctx.fillStyle="#ffb6c1";ctx.font="14px monospace";ctx.fillText("Erreur : "+err.message,15,30);}
- ctx.restore();requestAnimationFrame(labLoop);
-}
-requestAnimationFrame(labLoop);
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){
+    var t0=null,from=96,to=50,dur=1600;
+    setPos(from);
+    (function step(ts){
+      if(!sweeping){return;}
+      if(t0===null){t0=ts;}
+      var k=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-k,3);
+      setPos(from+(to-from)*e);
+      if(k<1){requestAnimationFrame(step);}
+    })(performance.now());
+  }else{setPos(50);}
 
-$$(".level").forEach(b=>b.addEventListener("click",()=>{
- currentLevel=b.dataset.level; $$(".level").forEach(x=>x.classList.toggle("active",x===b));editor.value=presets[currentLevel];
- $("#levelHelp").textContent={
- beginner:"Débutant : changez couleurs, taille et nombre. Cherchez une combinaison qui vous plaît.",
- intermediate:"Intermédiaire : modifiez une règle de mouvement ou la formule qui calcule une position.",
- curious:"Curieux : écrivez ou transformez une boucle. Testez la souris, le temps et les fonctions mathématiques."
- }[currentLevel];
-}));
-
-$("#runCode").addEventListener("click",()=>{runLab();toast("Code exécuté.")});
-$("#resetCode").addEventListener("click",()=>{editor.value=presets[currentLevel];toast("Exemple réinitialisé.")});
-$("#copyCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(editor.value);toast("Code copié dans le presse-papiers.");}catch(e){toast("Copie non disponible : sélectionnez le code manuellement.");}});
-$("#downloadCode").addEventListener("click",()=>{
- const js=`// CREATIVE CODING — création de l'atelier THEMA\n// Code généré depuis la ressource de la Médiathèque Jacques Baumel.\n\n${editor.value}\n`;
- const blob=new Blob([js],{type:"text/javascript"}),url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="ma-creation-creative-coding.js";a.click();URL.revokeObjectURL(url);toast("Fichier JavaScript préparé.");
-});
-
-/* ---------- Lexique ---------- */
-const defs={
- canvas:["Canvas","Une surface de dessin dans une page web. JavaScript peut y placer des points, lignes, formes, images ou couleurs.","Exemple : ctx.fillRect(10,10,30,30) dessine un carré."],
- algorithme:["Algorithme","Une suite de règles ou d'étapes permettant d'obtenir un résultat.","Exemple : « répéter 100 fois → avancer → tourner »."],
- generatif:["Génératif","Qui est produit par un système de règles pouvant créer des variations.","Exemple : une fleur différente à chaque clic grâce au hasard."],
- variable:["Variable","Une boîte qui porte une valeur que l'on peut changer ou réutiliser.","Exemple : const taille = 50."],
- fonction:["Fonction","Un bloc d'instructions auquel on peut donner un nom et que l'on peut réutiliser.","Exemple : dessinerCercle(x,y) peut dessiner un cercle à plusieurs endroits."],
- boucle:["Boucle","Une instruction qui répète une action.","Exemple : for (...) { ... } répète le contenu entre les accolades."],
- aleatoire:["Aléatoire","Une valeur choisie au hasard. Le hasard permet d'obtenir des résultats inattendus.","Exemple : Math.random() donne un nombre compris entre 0 et 1."],
- interaction:["Interaction","Une réponse du programme à une action de la personne : souris, clavier, clic, son, etc.","Exemple : changer la couleur quand la souris passe sur une forme."],
- frame:["Frame","Une image d'une animation. Une animation est souvent fabriquée en redessinant la scène de nombreuses fois par seconde.","Exemple : 60 frames par seconde donne un mouvement fluide."],
- bibliotheque:["Bibliothèque","Un ensemble de fonctions déjà écrites qui facilite une tâche.","Exemple : p5.js ajoute des outils pratiques pour dessiner et interagir."]
-};
-$$(".term").forEach(b=>b.addEventListener("click",()=>{
- const d=defs[b.dataset.term];$("#definition").innerHTML=`<strong>${d[0]}</strong> — ${d[1]}<br><span class="small">${d[2]}</span>`;$("#definition").classList.add("open");
-}));
-
-/* ---------- Toast ---------- */
-function toast(t){const x=$("#toast");x.textContent=t;x.style.display="block";clearTimeout(window.__toast);window.__toast=setTimeout(()=>x.style.display="none",2200)}
+  /* ---------- Carte de démonstration ---------- */
+  var DATA=[
+    {id:'a',era:'archive',cls:'archive',x:26,y:40,kind:'Photographie d’archive',title:'La Grand-Rue vers 1925',date:'Vers 1925',place:'Grand-Rue (exemple)',text:'Une carte postale numérisée, épinglée à l’adresse exacte où elle a été prise, avec un titre et quelques lignes d’histoire.'},
+    {id:'b',era:'archive',cls:'audio',x:63,y:24,kind:'Enregistrement audio',title:'Le marché du samedi, souvenir d’une habitante',date:'Années 1960',place:'Place du marché (exemple)',text:'Un témoignage enregistré, épinglé là où l’histoire se raconte. Un son se pose sur la carte comme une image.'},
+    {id:'c',era:'today',cls:'today',x:37,y:60,kind:'Photographie d’aujourd’hui',title:'La même rue en 2026',date:'19 septembre 2026',place:'Grand-Rue (exemple)',text:'Reprise sous le même angle que l’archive : l’avant/après se lit d’un coup d’œil, à la même adresse.'},
+    {id:'d',era:'today',cls:'today',x:76,y:66,kind:'Texte',title:'Ce que la rue est devenue',date:'2026',place:'Quai (exemple)',text:'Un court récit écrit par un participant, pour compléter la photo : ce qui a changé, ce qui est resté.'}
+  ];
+  var map=document.getElementById('map'), fiche=document.getElementById('fiche'), btns={};
+  var pinSVG='<svg viewBox="0 0 44 56" aria-hidden="true"><path d="M22 54C13 39 6 33 6 21a16 16 0 1 1 32 0c0 12-7 18-16 33Z" stroke="currentColor" stroke-width="3.2"/><circle cx="22" cy="21" r="5.5" fill="currentColor"/></svg>';
+  function show(d){
+    fiche.innerHTML='<div class="kind">'+d.kind+'</div><h4>'+d.title+'</h4><dl><dt>Date</dt><dd>'+d.date+'</dd><dt>Lieu</dt><dd>'+d.place+'</dd></dl><p>'+d.text+'</p>';
+    Object.keys(btns).forEach(function(k){btns[k].setAttribute('aria-pressed',k===d.id?'true':'false');});
+  }
+  DATA.forEach(function(d){
+    var bt=document.createElement('button');
+    bt.type='button';bt.className='pin '+d.cls;bt.style.left=d.x+'%';bt.style.top=d.y+'%';
+    bt.setAttribute('aria-label',d.kind+' : '+d.title);bt.setAttribute('aria-pressed','false');
+    bt.innerHTML=pinSVG;
+    bt.addEventListener('click',function(){show(d);});
+    map.appendChild(bt);btns[d.id]=bt;
+  });
+  show(DATA[0]);
+  var fb=document.querySelectorAll('.filters button');
+  fb.forEach(function(x){
+    x.addEventListener('click',function(){
+      var flt=x.getAttribute('data-f');
+      fb.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false');});
+      DATA.forEach(function(d){btns[d.id].classList.toggle('hide',flt!=='all'&&d.era!==flt);});
+      var cur=DATA.filter(function(d){return flt==='all'||d.era===flt;})[0];
+      if(cur){show(cur);}
+    });
+  });
+})();
 </script>
 </body>
 </html>
