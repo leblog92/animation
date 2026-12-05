@@ -1,305 +1,1500 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Windows, et si on passait à autre chose ? – Support de l’atelier THEMA</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Apprendre à créer des programmes grâce à l'IA | Atelier THEMA</title>
+
+<meta name="description" content="Découvrez comment créer vos premiers programmes Python grâce à l'intelligence artificielle. Atelier gratuit et accessible à tous à la Médiathèque Jacques Baumel de Rueil-Malmaison.">
+
+<meta name="theme-color" content="#071329">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#f6f8f5;--surface:#fff;--ink:#17222b;--muted:#51606b;--line:#d5ddd3;--blue:#1f5f8b;--green:#3f7d2a;--green-soft:#e4f0dc;--sun:#e8a800;--dark:#1b1f23;--dark-ink:#e9edf0;--red:#b4382c;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171b;--surface:#1b2227;--ink:#e8edf0;--muted:#a4b0b8;--line:#2f3a41;--blue:#6fb2e0;--green:#8cc56d;--green-soft:#22331d;--red:#f08a7d}}
-:root[data-theme="dark"]{--bg:#12171b;--surface:#1b2227;--ink:#e8edf0;--muted:#a4b0b8;--line:#2f3a41;--blue:#6fb2e0;--green:#8cc56d;--green-soft:#22331d;--red:#f08a7d}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-h1,h2,h3{font-family:"DejaVu Sans",Verdana,system-ui,sans-serif;line-height:1.2;margin:0 0 .5em}
-h2{font-size:clamp(1.5rem,3.5vw,2rem);margin-top:0}
-h3{font-size:1.1rem}
-a{color:var(--blue)}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
-p{max-width:68ch}
-/* hero */
-.hero{background:linear-gradient(105deg,#15181b 0%,#23292e 38%,#3b6f94 62%,#9fcbe8 100%);color:#fff;padding:3.5rem 0 3rem;position:relative;overflow:hidden}
-.hero .meta{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;font-size:.95rem;opacity:.92;margin-bottom:1.5rem}
-.hero h1{font-size:clamp(2rem,6.5vw,4rem);max-width:15ch;text-shadow:0 2px 18px rgba(0,0,0,.55);margin-bottom:.4em}
-.hero p.lead{font-size:1.2rem;max-width:34ch;text-shadow:0 1px 10px rgba(0,0,0,.6)}
-.plates{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0}
-.plates span{background:#2c3238;border:1px solid #4a525a;color:#cfd6db;padding:.25rem .75rem;border-radius:3px;font-weight:700;font-size:.85rem;letter-spacing:.02em}
-.gate{display:inline-block;background:var(--sun);color:#1b1f23;font-weight:700;padding:.75rem 1.25rem;border-radius:999px;text-decoration:none}
-.tux{position:absolute;right:max(1rem,4vw);bottom:-8px;width:clamp(90px,16vw,170px);opacity:.95}
-nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--surface);border-bottom:1px solid var(--line);z-index:5}
-nav .wrap{display:flex;gap:1.1rem;overflow-x:auto;padding-top:.6rem;padding-bottom:.6rem;white-space:nowrap}
-nav a{text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:600}
-nav a:hover{color:var(--ink)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
-section{padding:3rem 0;border-bottom:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem}
-.card p{margin:.3em 0 0;color:var(--muted);font-size:.97rem}
-.pain{border-left:5px solid var(--red)}
-.good{border-left:5px solid var(--green)}
-.note{background:var(--green-soft);border-radius:10px;padding:1rem 1.25rem;margin-top:1.25rem}
-.warn{background:color-mix(in srgb,var(--sun) 18%,var(--surface));border-left:5px solid var(--sun);border-radius:10px;padding:1rem 1.25rem;margin-top:1.25rem}
-/* timeline */
-.tl{list-style:none;margin:1.5rem 0 0;padding:0 0 0 1.4rem;border-left:3px solid var(--blue)}
-.tl li{position:relative;margin-bottom:1.1rem}
-.tl li::before{content:"";position:absolute;left:calc(-1.4rem - 8px);top:.55rem;width:13px;height:13px;border-radius:50%;background:var(--sun);border:2px solid var(--bg)}
-.tl b{font-family:"DejaVu Sans",Verdana,sans-serif}
-/* tabs / buttons */
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
-.chip,.btn{font:inherit;font-size:.92rem;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.45rem .9rem;border-radius:999px;cursor:pointer}
-.chip[aria-pressed="true"],.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
-:root[data-theme="dark"] .chip[aria-pressed="true"],:root[data-theme="dark"] .btn.primary{color:#0d1418}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"],:root:not([data-theme="light"]) .btn.primary{color:#0d1418}}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:34rem;background:var(--surface)}
-th,td{text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--line);vertical-align:top;font-size:.95rem}
-th{background:var(--green-soft)}
-tr[hidden]{display:none}
-/* quiz */
-.q{margin:1rem 0}
-.q fieldset{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:.8rem 1.1rem}
-.q legend{font-weight:700;padding:0 .4rem}
-.q label{display:block;padding:.25rem 0;cursor:pointer}
-#result{margin-top:1rem}
-/* checklist */
-.check li{list-style:none;margin:.4rem 0}
-.check label{cursor:pointer}
-.check{padding:0}
-progress{width:100%;height:12px;accent-color:var(--green)}
-/* faq */
-details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.75rem 1.1rem;margin:.6rem 0}
-summary{cursor:pointer;font-weight:700}
-details p{margin:.6em 0 0}
-dl{display:grid;grid-template-columns:minmax(8rem,12rem) 1fr;gap:.6rem 1.2rem}
-dt{font-weight:700}dd{margin:0;color:var(--muted)}
-@media (max-width:34rem){dl{grid-template-columns:1fr}dd{margin-bottom:.5rem}}
-footer{background:var(--blue);color:#fff;padding:2rem 0}
-footer a{color:#fff}
-:root[data-theme="dark"] footer{color:#0d1418}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* =========================
+   VARIABLES ET RESET
+========================= */
+
+:root {
+  --navy: #071329;
+  --navy-light: #102447;
+  --blue: #087df5;
+  --cyan: #25c6ff;
+  --gold: #ffbf32;
+  --gold-light: #ffe09a;
+  --white: #ffffff;
+  --muted: #a9bad3;
+  --light-bg: #f3f6fb;
+  --text: #15243b;
+  --radius: 22px;
+  --shadow: 0 15px 40px rgba(0,0,0,.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  line-height: 1.2;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--blue);
+  font-weight: 800;
+  font-size: .78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 18px;
+}
+
+.section-intro {
+  max-width: 650px;
+  color: #64748b;
+  font-size: 1.05rem;
+  margin-bottom: 45px;
+}
+
+/* =========================
+   BOUTONS
+========================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 25px;
+  border-radius: 50px;
+  font-weight: 800;
+  transition: .25s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.btn-primary:hover {
+  background: #ffd46b;
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  color: white;
+  border-color: rgba(255,255,255,.55);
+}
+
+.btn-outline:hover {
+  background: white;
+  color: var(--navy);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+  background: rgba(7,19,41,.96);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.navbar {
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.brand span {
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  list-style: none;
+  font-size: .9rem;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-links .nav-cta {
+  background: var(--gold);
+  color: var(--navy);
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-weight: 800;
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  color: white;
+  border: 0;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: white;
+  background:
+    radial-gradient(circle at 85% 40%, rgba(0,143,255,.22), transparent 30%),
+    radial-gradient(circle at 15% 90%, rgba(255,191,50,.12), transparent 25%),
+    linear-gradient(135deg, #050d20, #0b1c3c 60%, #071329);
+  padding: 105px 0 110px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border: 1px solid rgba(37,198,255,.15);
+  border-radius: 50%;
+  right: -120px;
+  top: 40px;
+  box-shadow:
+    0 0 0 40px rgba(37,198,255,.025),
+    0 0 0 90px rgba(37,198,255,.025);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+}
+
+.hero-label {
+  display: inline-block;
+  border: 1px solid rgba(255,191,50,.5);
+  color: var(--gold);
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  letter-spacing: -2px;
+  margin-bottom: 25px;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero-description {
+  max-width: 620px;
+  color: #c4d2e7;
+  font-size: 1.2rem;
+  margin-bottom: 35px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.hero-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 50px;
+  color: #d3dfef;
+  font-size: .95rem;
+}
+
+.hero-details strong {
+  color: var(--gold);
+  display: block;
+  font-size: 1.05rem;
+}
+
+/* Illustration abstraite du code */
+
+.code-visual {
+  position: absolute;
+  right: 7%;
+  top: 23%;
+  width: 300px;
+  opacity: .8;
+  transform: rotate(-7deg);
+}
+
+.code-card {
+  background: rgba(10,38,78,.75);
+  border: 1px solid rgba(37,198,255,.35);
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 0 60px rgba(0,125,245,.18);
+}
+
+.code-line {
+  height: 9px;
+  border-radius: 10px;
+  margin: 17px 0;
+  background: #159eea;
+}
+
+.code-line:nth-child(2) { width: 75%; background: #ffbf32; }
+.code-line:nth-child(3) { width: 90%; }
+.code-line:nth-child(4) { width: 55%; background: #a78bfa; }
+.code-line:nth-child(5) { width: 80%; background: #25c6ff; }
+
+.python-symbol {
+  font-size: 6rem;
+  text-align: center;
+  color: var(--gold);
+  font-weight: 800;
+  text-shadow: 0 0 30px rgba(255,191,50,.4);
+}
+
+/* =========================
+   BANDEAU EVENEMENT
+========================= */
+
+.event-strip {
+  background: var(--gold);
+  color: var(--navy);
+  padding: 23px 0;
+}
+
+.event-strip-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.event-strip strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.3rem;
+}
+
+/* =========================
+   POURQUOI CET ATELIER
+========================= */
+
+.why {
+  padding: 100px 0;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.why-card {
+  padding: 32px;
+  background: var(--light-bg);
+  border-radius: var(--radius);
+  transition: .3s;
+}
+
+.why-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow);
+}
+
+.icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: #e0efff;
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  margin-bottom: 22px;
+}
+
+.why-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+}
+
+.why-card p {
+  color: #64748b;
+}
+
+/* =========================
+   GLOSSAIRE
+========================= */
+
+.glossary {
+  background: var(--navy);
+  color: white;
+  padding: 100px 0;
+}
+
+.glossary .section-intro {
+  color: var(--muted);
+}
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.glossary-item {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.glossary-item summary {
+  padding: 23px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+}
+
+.glossary-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.glossary-item summary::after {
+  content: "+";
+  color: var(--gold);
+  font-size: 1.6rem;
+}
+
+.glossary-item[open] summary::after {
+  content: "−";
+}
+
+.glossary-item p {
+  padding: 0 23px 23px;
+  color: #b6c8df;
+}
+
+.glossary-item strong {
+  color: var(--gold);
+}
+
+/* =========================
+   GUIDE PAS A PAS
+========================= */
+
+.steps {
+  padding: 100px 0;
+  background: var(--light-bg);
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.step-card {
+  background: white;
+  padding: 35px;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 25px rgba(10,30,60,.05);
+  position: relative;
+}
+
+.step-number {
+  width: 48px;
+  height: 48px;
+  background: var(--blue);
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.3rem;
+  margin-bottom: 25px;
+}
+
+.step-card h3 {
+  margin-bottom: 15px;
+}
+
+.step-card p {
+  color: #64748b;
+}
+
+.step-card .step-tag {
+  display: inline-block;
+  background: #fff3d4;
+  color: #936000;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: .78rem;
+  font-weight: 800;
+  margin-top: 20px;
+}
+
+/* =========================
+   EXEMPLE DE PROMPT
+========================= */
+
+.demo {
+  padding: 100px 0;
+}
+
+.demo-box {
+  background: linear-gradient(135deg, #102447, #071329);
+  color: white;
+  border-radius: 28px;
+  padding: 50px;
+  position: relative;
+  overflow: hidden;
+}
+
+.demo-box h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-bottom: 15px;
+}
+
+.demo-box > p {
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+.prompt {
+  background: #030b19;
+  border: 1px solid rgba(37,198,255,.3);
+  border-radius: 16px;
+  padding: 25px;
+  color: #d7e8ff;
+  font-family: monospace;
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 22px;
+}
+
+.prompt-label {
+  color: var(--cyan);
+  font-size: .78rem;
+  text-transform: uppercase;
+  font-weight: 800;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.copy-button {
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  background: var(--gold-light);
+}
+
+.demo-note {
+  margin-top: 25px;
+  color: #b5c5db;
+  font-size: .9rem;
+}
+
+/* =========================
+   PUBLIC
+========================= */
+
+.audience {
+  background: #eef5ff;
+  padding: 65px 0;
+  text-align: center;
+}
+
+.audience h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.audience p {
+  color: #64748b;
+  max-width: 700px;
+  margin: auto;
+}
+
+/* =========================
+   INFORMATIONS PRATIQUES
+========================= */
+
+.practical {
+  padding: 100px 0;
+}
+
+.practical-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: stretch;
+}
+
+.info-card {
+  background: var(--navy);
+  color: white;
+  border-radius: 25px;
+  padding: 40px;
+}
+
+.info-row {
+  display: flex;
+  gap: 18px;
+  margin: 27px 0;
+}
+
+.info-icon {
+  font-size: 1.6rem;
+}
+
+.info-row strong {
+  display: block;
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+
+.info-row p {
+  color: #d1dcec;
+}
+
+.map-card {
+  border-radius: 25px;
+  overflow: hidden;
+  min-height: 380px;
+  background: #e4ebf4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 35px;
+}
+
+.map-icon {
+  font-size: 4rem;
+  margin-bottom: 15px;
+}
+
+.map-card p {
+  color: #64748b;
+  margin: 12px 0 25px;
+}
+
+.map-card .btn {
+  background: var(--blue);
+  color: white;
+}
+
+.map-card .btn:hover {
+  background: #005fc5;
+}
+
+/* =========================
+   CTA FINAL
+========================= */
+
+.final-cta {
+  padding: 80px 0;
+  text-align: center;
+  color: white;
+  background:
+    radial-gradient(circle at 50% 100%, rgba(0,125,245,.3), transparent 50%),
+    var(--navy);
+}
+
+.final-cta h2 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin-bottom: 20px;
+}
+
+.final-cta p {
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  background: #030b19;
+  color: #9cacc4;
+  padding: 45px 0 25px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.footer-brand {
+  color: white;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.footer-brand span {
+  color: var(--gold);
+}
+
+.footer-logos {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  color: white;
+  font-weight: 800;
+}
+
+.footer-logos span {
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.1);
+  margin-top: 35px;
+  padding-top: 22px;
+  font-size: .82rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.footer-bottom a {
+  text-decoration: underline;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 850px) {
+
+  .code-visual {
+    opacity: .22;
+    right: -30px;
+  }
+
+  .why-grid,
+  .steps-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .practical-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .navbar {
+    min-height: 68px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: var(--navy);
+    padding: 25px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .hero {
+    padding: 75px 0;
+  }
+
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .hero-details {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .event-strip-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .why,
+  .glossary,
+  .steps,
+  .demo,
+  .practical {
+    padding: 70px 0;
+  }
+
+  .why-grid,
+  .steps-grid,
+  .glossary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-box {
+    padding: 28px 20px;
+  }
+
+  .info-card {
+    padding: 28px 22px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-logos {
+    flex-wrap: wrap;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
 </style>
 </head>
+
 <body>
-<header class="hero">
- <div class="wrap">
-  <div class="meta"><span>Atelier THEMA</span><span>à l’occasion des 35 ans de Linux</span><span>Samedi 17 octobre 2026, 15h–16h30</span></div>
-  <h1>Windows, et si on passait à autre chose&nbsp;?</h1>
-  <p class="lead">Un système qui semble de moins en moins vous appartenir&nbsp;? Reprenez la main sur votre ordinateur.</p>
-  <div class="plates" aria-label="Ce qui agace avec Windows"><span>BLOATWARE</span><span>SPYWARE</span><span>TÉLÉMÉTRIE</span><span>LOURDEURS SYSTÈME</span></div>
-  <a class="gate" href="#essayer">Passer le portail : essayer Linux sans risque</a>
- </div>
- <svg class="tux" viewBox="0 0 100 120" aria-hidden="true"><ellipse cx="50" cy="66" rx="34" ry="46" fill="#111"/><ellipse cx="50" cy="75" rx="21" ry="33" fill="#fff"/><circle cx="39" cy="38" r="5" fill="#fff"/><circle cx="61" cy="38" r="5" fill="#fff"/><circle cx="40" cy="39" r="2" fill="#111"/><circle cx="60" cy="39" r="2" fill="#111"/><path d="M38 47q12-6 24 0q-3 10-12 10q-9 0-12-10z" fill="#e8a800"/><ellipse cx="30" cy="112" rx="18" ry="7" fill="#e8a800"/><ellipse cx="70" cy="112" rx="18" ry="7" fill="#e8a800"/></svg>
+
+<!-- HEADER -->
+
+<header>
+  <div class="container navbar">
+
+    <a href="#" class="brand">
+      Atelier <span>THEMA.</span>
+    </a>
+
+    <button class="menu-toggle"
+      aria-label="Ouvrir le menu"
+      aria-expanded="false"
+      aria-controls="navigation">☰</button>
+
+    <nav aria-label="Navigation principale">
+      <ul class="nav-links" id="navigation">
+        <li><a href="#atelier">L'atelier</a></li>
+        <li><a href="#glossaire">Le glossaire</a></li>
+        <li><a href="#methode">Comment ça marche ?</a></li>
+        <li><a href="#infos">Informations pratiques</a></li>
+        <li><a href="exercices.html" class="nav-cta">Exercices</a></li>
+      </ul>
+    </nav>
+
+  </div>
 </header>
 
-<nav aria-label="Sommaire"><div class="wrap">
- <a href="#pourquoi">Pourquoi changer</a><a href="#linux">C’est quoi Linux</a><a href="#distros">Quelle version</a><a href="#logiciels">Vos logiciels</a><a href="#limites">Limites</a><a href="#essayer">Essayer</a><a href="#plan">Plan de migration</a><a href="#faq">Questions</a><a href="#glossaire">Glossaire</a>
-</div></nav>
 
 <main>
-<section id="pourquoi"><div class="wrap">
- <h2>Pourquoi se poser la question&nbsp;?</h2>
- <p>Personne n’est obligé de quitter Windows. Mais beaucoup de gens se reconnaissent dans au moins une de ces situations.</p>
- <div class="grid" style="margin-top:1rem">
-  <div class="card pain"><h3>Des logiciels que vous n’avez pas choisis</h3><p>Applications préinstallées, démos, offres et suggestions : c’est ce qu’on appelle le <em>bloatware</em>. Le PC neuf arrive déjà encombré.</p></div>
-  <div class="card pain"><h3>Des données qui partent</h3><p>Windows envoie des données de diagnostic à Microsoft (la <em>télémétrie</em>). Une partie est réglable, mais il faut savoir où chercher, et les réglages changent avec les mises à jour.</p></div>
-  <div class="card pain"><h3>Un PC qui ralentit</h3><p>Services en arrière-plan, mises à jour lourdes, démarrage qui s’allonge. Un ordinateur de 8 ans devient pénible alors que son matériel fonctionne toujours.</p></div>
-  <div class="card pain"><h3>La fin de support de Windows 10</h3><p>Microsoft a arrêté les mises à jour de sécurité gratuites de Windows 10 le 14 octobre 2025. Windows 11 exige un matériel récent (puce TPM 2.0 notamment), donc beaucoup de PC en état de marche sont laissés de côté.</p></div>
- </div>
- <div class="note"><strong>Ce que Linux change&nbsp;:</strong> le système est composé de logiciels libres, dont le code est public. Vous pouvez voir ce qu’il fait, le modifier, le partager, et aucune licence ne vous est facturée. Les mises à jour ne s’imposent pas en plein travail, et il n’y a pas de logiciels « offerts » pré-installés.</div>
-</div></section>
 
-<section id="linux"><div class="wrap">
- <h2>Linux, c’est quoi exactement&nbsp;?</h2>
- <p>Techniquement, <strong>Linux est un noyau</strong> : la pièce centrale qui fait parler le logiciel avec le matériel. Autour, des équipes et des communautés assemblent tout le reste (bureau, navigateur, logiciels) pour fabriquer une <strong>distribution</strong>. C’est elle que vous installez.</p>
- <div class="grid" style="margin:1rem 0">
-  <div class="card"><h3>Le noyau</h3><p>Écrit à l’origine par Linus Torvalds, aujourd’hui développé par des milliers de personnes et d’entreprises.</p></div>
-  <div class="card"><h3>La distribution</h3><p>Le noyau + des logiciels + un installateur + un gestionnaire de mises à jour. Exemples : Linux Mint, Ubuntu, Fedora.</p></div>
-  <div class="card"><h3>L’environnement de bureau</h3><p>Ce que vous voyez : barre des tâches, menu, fenêtres. Cinnamon, KDE Plasma ou GNOME changent l’aspect, pas le système en dessous.</p></div>
- </div>
- <p>Vous utilisez déjà Linux sans le savoir : Android repose sur son noyau, et la plupart des sites web, des box internet et des supercalculateurs tournent dessus.</p>
- <h3 style="margin-top:1.8rem">35 ans en six dates</h3>
- <ul class="tl">
-  <li><b>1991</b> : un étudiant finlandais, Linus Torvalds, annonce un système « juste pour le plaisir ». C’est le début de Linux.</li>
-  <li><b>1993</b> : naissance de Debian, l’une des plus anciennes distributions encore actives.</li>
-  <li><b>1996</b> : Tux, le manchot, devient la mascotte (celle de l’affiche).</li>
-  <li><b>2004</b> : première version d’Ubuntu, qui rend Linux accessible au grand public.</li>
-  <li><b>2008</b> : les premiers téléphones Android arrivent, avec un noyau Linux.</li>
-  <li><b>2018</b> : Valve lance Proton dans Steam, et des milliers de jeux Windows deviennent jouables sous Linux.</li>
- </ul>
-</div></section>
+<!-- HERO -->
 
-<section id="distros"><div class="wrap">
- <h2>Quelle distribution pour vous&nbsp;?</h2>
- <p>Trois questions, une suggestion de départ. Rien n’est définitif : vous pourrez toujours en essayer une autre.</p>
- <div class="q"><fieldset><legend>Votre usage principal</legend>
-  <label><input type="radio" name="q1" value="m"> Internet, mail, bureautique, photos</label>
-  <label><input type="radio" name="q1" value="j"> Jeux vidéo</label>
-  <label><input type="radio" name="q1" value="c"> Création, développement, curiosité technique</label></fieldset></div>
- <div class="q"><fieldset><legend>Votre ordinateur</legend>
-  <label><input type="radio" name="q2" value="v"> Ancien (plus de 8 ans) ou peu puissant</label>
-  <label><input type="radio" name="q2" value="r"> Récent</label></fieldset></div>
- <div class="q"><fieldset><legend>Votre relation à l’informatique</legend>
-  <label><input type="radio" name="q3" value="d"> Je veux que ça ressemble à Windows et que ça marche</label>
-  <label><input type="radio" name="q3" value="a"> Je suis à l’aise pour apprendre de nouvelles choses</label></fieldset></div>
- <button class="btn primary" id="go">Voir ma suggestion</button>
- <div id="result" class="note" hidden aria-live="polite"></div>
- <div class="scroll" style="margin-top:1.5rem"><table>
-  <tr><th>Distribution</th><th>Pour qui</th><th>Particularité</th></tr>
-  <tr><td><a href="https://linuxmint.com">Linux Mint</a></td><td>Débutants, ex-utilisateurs de Windows</td><td>Bureau Cinnamon familier, très stable, sobre</td></tr>
-  <tr><td><a href="https://zorin.com/os/">Zorin OS</a></td><td>Débutants qui veulent un look soigné</td><td>Bureau pensé pour ressembler à Windows ou macOS</td></tr>
-  <tr><td><a href="https://ubuntu.com">Ubuntu</a></td><td>Tout public</td><td>La plus répandue, énormément de tutoriels et d’aide</td></tr>
-  <tr><td><a href="https://fedoraproject.org">Fedora</a></td><td>Curieux, développeurs</td><td>Logiciels très récents, bureau GNOME ou KDE</td></tr>
-  <tr><td><a href="https://www.debian.org">Debian</a></td><td>Utilisateurs avancés, serveurs</td><td>Extrêmement stable, orientée « libre »</td></tr>
- </table></div>
-</div></section>
+<section class="hero" id="atelier">
 
-<section id="logiciels"><div class="wrap">
- <h2>Et mes logiciels&nbsp;?</h2>
- <p>Bonne nouvelle : pour la plupart des usages courants il existe un équivalent libre, souvent déjà installé. Filtrez par besoin.</p>
- <div class="chips" role="group" aria-label="Filtrer par besoin">
-  <button class="chip" aria-pressed="true" data-f="all">Tout</button><button class="chip" aria-pressed="false" data-f="web">Internet</button><button class="chip" aria-pressed="false" data-f="bur">Bureautique</button><button class="chip" aria-pressed="false" data-f="img">Image et vidéo</button><button class="chip" aria-pressed="false" data-f="son">Son et musique</button>
- </div>
- <div class="scroll"><table id="soft">
-  <tr><th>Vous utilisez</th><th>Sous Linux</th><th>Remarque</th></tr>
-  <tr data-c="web"><td>Chrome, Edge</td><td>Firefox, Chromium, Brave</td><td>Les mêmes sites, les mêmes extensions</td></tr>
-  <tr data-c="web"><td>Outlook, Mail</td><td>Thunderbird</td><td>Gère aussi agenda et plusieurs comptes</td></tr>
-  <tr data-c="bur"><td>Word, Excel, PowerPoint</td><td>LibreOffice</td><td>Ouvre et enregistre les fichiers .docx, .xlsx et .pptx</td></tr>
-  <tr data-c="bur"><td>Acrobat Reader</td><td>Évince, Okular, Firefox</td><td>Lecture, annotation et signature de PDF</td></tr>
-  <tr data-c="img"><td>Photoshop</td><td>GIMP, Krita</td><td>Fonctions proches, interface différente</td></tr>
-  <tr data-c="img"><td>Illustrator</td><td>Inkscape</td><td>Dessin vectoriel complet</td></tr>
-  <tr data-c="img"><td>Premiere Pro</td><td>Kdenlive, DaVinci Resolve</td><td>Montage vidéo, y compris professionnel</td></tr>
-  <tr data-c="img"><td>Lecteur multimédia</td><td>VLC</td><td>Le même VLC qu’ailleurs</td></tr>
-  <tr data-c="son"><td>Audacity, Cubase</td><td>Audacity, Ardour</td><td>Enregistrement et édition audio</td></tr>
-  <tr data-c="son"><td>Spotify, Deezer</td><td>Applications web ou clients officiels</td><td>Accessibles aussi depuis le navigateur</td></tr>
-  <tr data-c="web"><td>Zoom, Teams, Discord</td><td>Versions Linux ou web</td><td>Le visio fonctionne dans le navigateur</td></tr>
- </table></div>
- <p style="margin-top:1rem">Pour chercher un équivalent : <a href="https://alternativeto.net">alternativeto.net</a>. Les logiciels s’installent depuis une « logithèque » (une boutique intégrée, sans publicité ni logiciel douteux).</p>
-</div></section>
+  <div class="container">
 
-<section id="limites"><div class="wrap">
- <h2>Soyons honnêtes : ce qui peut coincer</h2>
- <p>Linux n’est pas une solution magique. Mieux vaut le savoir avant de se lancer.</p>
- <div class="grid" style="margin:1rem 0">
-  <div class="card"><h3>Suite Adobe et Microsoft Office</h3><p>Pas de version native. Office existe en version web, Photoshop pas vraiment. Si votre travail en dépend, gardez Windows en parallèle.</p></div>
-  <div class="card"><h3>Certains jeux</h3><p>Beaucoup fonctionnent via Proton (consultez <a href="https://www.protondb.com">protondb.com</a>), mais certains jeux en ligne avec anti-triche restent incompatibles.</p></div>
-  <div class="card"><h3>Matériel particulier</h3><p>Imprimantes, scanners ou périphériques très spécifiques peuvent demander un essai préalable. Le mode « live » ci-dessous sert justement à ça.</p></div>
-  <div class="card"><h3>Le temps d’adaptation</h3><p>Les gestes changent un peu. Comptez quelques jours pour retrouver vos repères, comme en changeant de téléphone.</p></div>
- </div>
- <div class="warn"><strong>Pensez à la sauvegarde.</strong> Avant toute installation sur le disque, copiez vos documents, photos et mots de passe sur un disque externe. C’est la règle numéro un, pour Linux comme pour tout.</div>
-</div></section>
+    <div class="hero-content">
 
-<section id="essayer"><div class="wrap">
- <h2>Essayer sans rien casser</h2>
- <p>Une distribution peut démarrer depuis une clé USB, <strong>sans rien installer ni toucher à Windows</strong>. C’est le mode « live ». Vous testez la vitesse, le Wi-Fi, l’imprimante, et vous éteignez : tout redevient comme avant.</p>
- <div class="grid" style="margin:1rem 0">
-  <div class="card good"><h3>1. Télécharger</h3><p>Récupérez l’image (fichier .iso) de la distribution choisie sur son site officiel.</p></div>
-  <div class="card good"><h3>2. Préparer la clé</h3><p>Avec une clé USB de 8 Go ou plus, utilisez Balena Etcher, Rufus ou <a href="https://www.ventoy.net">Ventoy</a>. La clé sera effacée.</p></div>
-  <div class="card good"><h3>3. Démarrer dessus</h3><p>Redémarrez et appuyez sur la touche du menu de démarrage (souvent F12, F9, Échap ou F2 selon la marque), puis choisissez la clé.</p></div>
-  <div class="card good"><h3>4. Tester</h3><p>Branchez-vous au Wi-Fi, ouvrez Firefox, testez l’impression, la webcam, le son. Puis décidez.</p></div>
- </div>
- <h3>Trois façons de s’installer ensuite</h3>
- <div class="scroll"><table>
-  <tr><th>Option</th><th>Principe</th><th>À savoir</th></tr>
-  <tr><td>Remplacer Windows</td><td>Linux occupe tout le disque</td><td>Le plus simple et le plus léger. Sauvegarde obligatoire.</td></tr>
-  <tr><td>Double démarrage</td><td>Windows et Linux côte à côte, choix à l’allumage</td><td>Rassurant pour la transition, demande de réduire la partition Windows.</td></tr>
-  <tr><td>Deuxième disque ou vieux PC</td><td>Linux sur un autre support</td><td>Une bonne façon de redonner vie à un ordinateur délaissé.</td></tr>
- </table></div>
- <div class="note">Dans les ateliers multimédia, venez avec une clé USB vide : nous pouvons préparer ensemble une clé « live » pour tester chez vous.</div>
-</div></section>
+      <div class="hero-label">
+        ATELIER THEMA · CAFÉ IA
+      </div>
 
-<section id="plan"><div class="wrap">
- <h2>Votre plan de migration</h2>
- <p>Cochez ce qui est fait. La barre indique où vous en êtes.</p>
- <progress id="bar" max="8" value="0" aria-label="Progression"></progress>
- <ul class="check" id="chk">
-  <li><label><input type="checkbox"> J’ai listé les logiciels que j’utilise vraiment</label></li>
-  <li><label><input type="checkbox"> J’ai vérifié qu’ils ont un équivalent (ou une version web)</label></li>
-  <li><label><input type="checkbox"> J’ai sauvegardé mes documents, photos et mots de passe</label></li>
-  <li><label><input type="checkbox"> J’ai noté mes clés de licence et mes identifiants importants</label></li>
-  <li><label><input type="checkbox"> J’ai choisi une distribution</label></li>
-  <li><label><input type="checkbox"> J’ai préparé une clé USB live</label></li>
-  <li><label><input type="checkbox"> J’ai testé mon matériel (Wi-Fi, imprimante, webcam, son)</label></li>
-  <li><label><input type="checkbox"> Je sais comment je veux m’installer (remplacer, double démarrage…)</label></li>
- </ul>
- <p id="msg" class="note" hidden>Tout est coché : vous êtes prêt à passer le portail.</p>
-</div></section>
+      <h1>
+        Et si l'IA écrivait
+        le code <span>à votre place ?</span>
+      </h1>
 
-<section id="faq"><div class="wrap">
- <h2>Questions fréquentes</h2>
- <details><summary>Est-ce vraiment gratuit&nbsp;?</summary><p>Oui. Les distributions grand public sont gratuites, tout comme la plupart des logiciels. Beaucoup de projets vivent de dons, et vous pouvez les soutenir si vous le souhaitez.</p></details>
- <details><summary>Faut-il savoir programmer ou utiliser le terminal&nbsp;?</summary><p>Non. Un usage quotidien se fait à la souris, avec des fenêtres et des menus. Le terminal est un outil pratique, jamais obligatoire pour débuter.</p></details>
- <details><summary>Y a-t-il des virus&nbsp;?</summary><p>Beaucoup moins de menaces visent Linux au quotidien, et les logiciels s’installent depuis des dépôts vérifiés. Mais aucun système n’est invulnérable : gardez-le à jour et restez prudent avec les fichiers et liens reçus.</p></details>
- <details><summary>Mon vieux PC peut-il en profiter&nbsp;?</summary><p>C’est souvent le cas. Des distributions légères (Linux Mint avec le bureau Xfce, par exemple) fonctionnent bien sur des machines qui n’ont plus de support Windows.</p></details>
- <details><summary>Qui me dépanne si ça ne marche pas&nbsp;?</summary><p>Les communautés francophones (forums des distributions, entraide en ligne), les groupes d’utilisateurs locaux et les ateliers comme celui-ci. Les problèmes courants sont presque toujours déjà documentés.</p></details>
- <details><summary>Puis-je revenir à Windows&nbsp;?</summary><p>Oui, en le réinstallant (c’est pourquoi la sauvegarde et le test en mode live comptent). Le double démarrage permet même de ne jamais vraiment le quitter.</p></details>
- <details><summary>Quelle est la différence avec macOS ou Android&nbsp;?</summary><p>Tous deux ont une base voisine de Unix (macOS) ou du noyau Linux (Android), mais ils sont contrôlés par une seule entreprise. Une distribution Linux est modifiable et remplaçable par vous.</p></details>
-</div></section>
+      <p class="hero-description">
+        Découvrez comment transformer une simple idée en
+        programme informatique grâce à l'intelligence artificielle.
+        Pas besoin de savoir coder : vous allez apprendre en pratiquant !
+      </p>
 
-<section id="glossaire"><div class="wrap">
- <h2>Petit glossaire</h2>
- <dl>
-  <dt>Logiciel libre</dt><dd>Programme dont le code est ouvert : on peut l’utiliser, l’étudier, le modifier et le partager.</dd>
-  <dt>Noyau (kernel)</dt><dd>Cœur du système qui gère processeur, mémoire et matériel.</dd>
-  <dt>Distribution</dt><dd>Version complète de Linux prête à installer.</dd>
-  <dt>Bureau</dt><dd>L’interface graphique : fenêtres, menus, barre des tâches.</dd>
-  <dt>Live USB</dt><dd>Clé USB qui démarre Linux sans l’installer.</dd>
-  <dt>Dépôt / logithèque</dt><dd>Catalogue de logiciels vérifiés d’où l’on installe tout en un clic.</dd>
-  <dt>Télémétrie</dt><dd>Envoi automatique de données d’usage à l’éditeur du système ou d’un logiciel.</dd>
-  <dt>Bloatware</dt><dd>Logiciels préinstallés dont on n’a pas besoin et qui encombrent la machine.</dd>
-  <dt>Double démarrage</dt><dd>Deux systèmes sur le même ordinateur, au choix à l’allumage.</dd>
-  <dt>Proton</dt><dd>Couche de compatibilité de Steam qui fait tourner des jeux Windows sous Linux.</dd>
- </dl>
- <h3 style="margin-top:2rem">Pour aller plus loin</h3>
- <ul>
-  <li><a href="https://distrowatch.com">DistroWatch</a> : panorama de toutes les distributions.</li>
-  <li><a href="https://alternativeto.net">AlternativeTo</a> : trouver l’équivalent d’un logiciel.</li>
-  <li><a href="https://www.protondb.com">ProtonDB</a> : compatibilité de vos jeux Steam.</li>
-  <li><a href="https://endof10.org">End of 10</a> : campagne pour donner une seconde vie aux PC laissés par Windows 10.</li>
- </ul>
-</div></section>
+      <div class="hero-buttons">
+        <a href="exercices.html" class="btn btn-primary">
+          Voir les exercices →
+        </a>
+
+        <a href="#infos" class="btn btn-outline">
+          Voir le lieu
+        </a>
+      </div>
+
+      <div class="hero-details">
+
+        <div>
+          <strong>05 DÉCEMBRE 2026</strong>
+          Samedi après-midi
+        </div>
+
+        <div>
+          <strong>15H – 16H</strong>
+          Une heure de découverte
+        </div>
+
+        <div>
+          <strong>RUEIL-MALMAISON</strong>
+          Médiathèque Jacques Baumel
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="code-visual" aria-hidden="true">
+      <div class="code-card">
+        <div class="python-symbol">Py</div>
+        <div class="code-line"></div>
+        <div class="code-line"></div>
+        <div class="code-line"></div>
+        <div class="code-line"></div>
+        <div class="code-line"></div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- BANDEAU -->
+
+<section class="event-strip">
+  <div class="container event-strip-content">
+    <strong>Programmer sans tout écrire : c'est possible !</strong>
+    <span>Un atelier concret, ludique et accessible à tous.</span>
+  </div>
+</section>
+
+
+<!-- POURQUOI -->
+
+<section class="why">
+
+  <div class="container">
+
+    <span class="eyebrow">Comprendre et découvrir</span>
+
+    <h2 class="section-title">
+      Pourquoi participer à cet atelier ?
+    </h2>
+
+    <p class="section-intro">
+      La programmation peut sembler compliquée.
+      Mais aujourd'hui, l'intelligence artificielle ouvre
+      de nouvelles possibilités : il devient possible de
+      créer un programme simplement en décrivant ce que l'on souhaite.
+    </p>
+
+    <div class="why-grid">
+
+      <article class="why-card">
+
+        <div class="icon">🐍</div>
+
+        <h3>Python, c'est quoi ?</h3>
+
+        <p>
+          Python est un langage informatique qui permet de donner
+          des instructions à un ordinateur. On peut l'utiliser pour
+          créer des jeux, automatiser des tâches ou réaliser des outils.
+        </p>
+
+      </article>
+
+      <article class="why-card">
+
+        <div class="icon">✨</div>
+
+        <h3>L'IA comme assistant</h3>
+
+        <p>
+          L'intelligence artificielle peut comprendre une demande
+          formulée en français et proposer le code informatique
+          correspondant. Elle devient un assistant pour apprendre et créer.
+        </p>
+
+      </article>
+
+      <article class="why-card">
+
+        <div class="icon">💡</div>
+
+        <h3>Apprendre en faisant</h3>
+
+        <p>
+          Pas besoin de mémoriser des dizaines de commandes.
+          Vous allez expérimenter, poser des questions à l'IA,
+          tester le résultat et découvrir comment l'améliorer.
+        </p>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- GLOSSAIRE -->
+
+<section class="glossary" id="glossaire">
+
+  <div class="container">
+
+    <span class="eyebrow">Les mots à connaître</span>
+
+    <h2 class="section-title">
+      Le petit dictionnaire de l'IA et du code
+    </h2>
+
+    <p class="section-intro">
+      Quatre notions essentielles pour comprendre
+      ce que nous allons découvrir ensemble.
+      Cliquez sur chaque mot pour en savoir plus.
+    </p>
+
+    <div class="glossary-grid">
+
+      <details class="glossary-item">
+        <summary>🐍 Python</summary>
+        <p>
+          <strong>Un langage de programmation.</strong>
+          C'est une manière d'écrire des instructions que
+          l'ordinateur peut comprendre et exécuter.
+        </p>
+      </details>
+
+      <details class="glossary-item">
+        <summary>🤖 IA générative</summary>
+        <p>
+          <strong>Une intelligence artificielle qui crée.</strong>
+          Elle peut produire du texte, des images ou du code
+          informatique à partir d'une demande.
+        </p>
+      </details>
+
+      <details class="glossary-item">
+        <summary>💬 Prompt</summary>
+        <p>
+          <strong>Une consigne donnée à l'IA.</strong>
+          C'est la question ou la description que l'on rédige
+          pour expliquer ce que l'on souhaite obtenir.
+        </p>
+      </details>
+
+      <details class="glossary-item">
+        <summary>⌨️ Code source</summary>
+        <p>
+          <strong>Les instructions du programme.</strong>
+          C'est le texte écrit dans un langage informatique
+          qui explique à l'ordinateur ce qu'il doit faire.
+        </p>
+      </details>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- METHODE -->
+
+<section class="steps" id="methode">
+
+  <div class="container">
+
+    <span class="eyebrow">La méthode en pratique</span>
+
+    <h2 class="section-title">
+      De votre idée à votre programme en 3 étapes
+    </h2>
+
+    <p class="section-intro">
+      Imaginez que vous souhaitez créer un petit jeu,
+      un calculateur ou un outil pratique.
+      Voici comment l'IA peut vous accompagner.
+    </p>
+
+    <div class="steps-grid">
+
+      <article class="step-card">
+
+        <div class="step-number">1</div>
+
+        <h3>Imaginez votre idée</h3>
+
+        <p>
+          Tout commence par une envie.
+          Vous souhaitez créer un jeu de devinettes,
+          un calculateur de budget ou un petit quiz ?
+          Décrivez simplement votre projet.
+        </p>
+
+        <span class="step-tag">Votre imagination</span>
+
+      </article>
+
+      <article class="step-card">
+
+        <div class="step-number">2</div>
+
+        <h3>Discutez avec l'IA</h3>
+
+        <p>
+          Expliquez votre idée à l'intelligence artificielle.
+          Demandez-lui de créer un programme en Python,
+          puis de vous expliquer les différentes étapes.
+        </p>
+
+        <span class="step-tag">Votre assistant IA</span>
+
+      </article>
+
+      <article class="step-card">
+
+        <div class="step-number">3</div>
+
+        <h3>Testez et améliorez</h3>
+
+        <p>
+          Lancez le programme, observez le résultat,
+          repérez ce qui fonctionne et demandez à l'IA
+          de corriger ou d'améliorer votre création.
+        </p>
+
+        <span class="step-tag">Votre création !</span>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- EXEMPLE DE PROMPT -->
+
+<section class="demo">
+
+  <div class="container">
+
+    <div class="demo-box">
+
+      <span class="eyebrow">Un exemple concret</span>
+
+      <h2>Et si on créait un jeu de devinettes ?</h2>
+
+      <p>
+        Pas besoin de parler comme un informaticien.
+        Voici un exemple de consigne que vous pourriez donner à une IA :
+      </p>
+
+      <div class="prompt">
+
+        <span class="prompt-label">Exemple de prompt</span>
+
+        "Je voudrais créer un petit jeu de devinettes
+        en Python pour débutants.
+
+        L'ordinateur doit choisir un nombre au hasard
+        entre 1 et 20.
+
+        Le joueur doit essayer de le deviner.
+        À chaque réponse, indique si le nombre recherché
+        est plus grand ou plus petit.
+
+        Quand le joueur trouve, affiche un message
+        de félicitations.
+
+        Explique-moi le code simplement."
+
+      </div>
+
+      <button class="copy-button" id="copyPrompt">
+        📋 Copier cet exemple
+      </button>
+
+      <p class="demo-note" id="copyMessage" aria-live="polite">
+        Cet exemple montre comment une simple description
+        peut devenir le point de départ d'un programme informatique.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PUBLIC -->
+
+<section class="audience">
+
+  <div class="container">
+
+    <h2>La programmation est à la portée de tous !</h2>
+
+    <p>
+      Débutants, jeunes, adultes, seniors, curieux du numérique :
+      aucune expérience préalable en programmation n'est nécessaire.
+      Venez avec votre curiosité et vos idées !
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- INFORMATIONS PRATIQUES -->
+
+<section class="practical" id="infos">
+
+  <div class="container">
+
+    <span class="eyebrow">Préparez votre venue</span>
+
+    <h2 class="section-title">
+      Informations pratiques
+    </h2>
+
+    <p class="section-intro">
+      Rendez-vous à la Médiathèque Jacques Baumel
+      pour une heure de découverte et d'expérimentation.
+    </p>
+
+    <div class="practical-grid">
+
+      <div class="info-card">
+
+        <h3>Votre rendez-vous numérique</h3>
+
+        <div class="info-row">
+          <div class="info-icon">📅</div>
+          <div>
+            <strong>Date</strong>
+            <p>Samedi 5 décembre 2026</p>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-icon">🕒</div>
+          <div>
+            <strong>Horaires</strong>
+            <p>De 15h à 16h</p>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div>
+            <strong>Lieu</strong>
+            <p>
+              Ateliers multimédias<br>
+              Médiathèque Jacques Baumel<br>
+              15-21 Boulevard du Maréchal Foch<br>
+              92500 Rueil-Malmaison
+            </p>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-icon">☎️</div>
+          <div>
+            <strong>Contact</strong>
+            <p>
+              01 47 14 54 54
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+
+      <div class="map-card">
+
+        <div class="map-icon">📍</div>
+
+        <h3>Comment venir ?</h3>
+
+        <p>
+          Retrouvez la Médiathèque Jacques Baumel
+          au cœur de Rueil-Malmaison.
+        </p>
+
+        <a
+          class="btn"
+          href="https://www.google.com/maps/search/?api=1&query=Mediatheque+Jacques+Baumel+15-21+Boulevard+du+Marechal+Foch+92500+Rueil-Malmaison"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          Ouvrir Google Maps ↗
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- LIEN VERS LES EXERCICES -->
+
+<section class="final-cta">
+
+  <div class="container">
+
+    <span class="eyebrow">Atelier THEMA · Café IA</span>
+
+    <h2>Prêt à passer à la pratique ?</h2>
+
+    <p>
+      Des exemples à tester avec une IA, du plus simple
+      au plus ambitieux : débutant, intermédiaire ou avancé.
+    </p>
+
+    <a href="exercices.html" class="btn btn-primary">
+      Découvrir les exercices →
+    </a>
+
+  </div>
+
+</section>
+
 </main>
 
-<footer><div class="wrap">
- <strong>Pôle Culture – Médiathèque Jacques Baumel</strong><br>
- 15-21 boulevard du Maréchal Foch, 92500 Rueil-Malmaison<br>
- Tél. accueil&nbsp;: 01 47 14 54 54 – <a href="https://mediatheque-rueilmalmaison.fr">mediatheque-rueilmalmaison.fr</a>
-</div></footer>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="container">
+
+    <div class="footer-content">
+
+      <div>
+        <div class="footer-brand">
+          ATELIER <span>THEMA.</span>
+        </div>
+
+        <p style="margin-top:8px;">
+          Comprendre le numérique, expérimenter et créer.
+        </p>
+      </div>
+
+      <div class="footer-logos">
+        <span>VILLE DE RUEIL-MALMAISON</span>
+        <span>CAFÉ IA</span>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <span>
+        © 2026 · Médiathèque Jacques Baumel
+      </span>
+
+      <span>
+        <a href="#mentions-legales">Mentions légales</a>
+        ·
+        <a href="#atelier">Retour en haut ↑</a>
+      </span>
+
+    </div>
+
+    <div id="mentions-legales"
+      style="font-size:.78rem; margin-top:15px; color:#71839e;">
+
+      Mentions légales : informations relatives à l'éditeur,
+      à l'hébergement et à la protection des données à compléter
+      avant publication par le service compétent de la Ville.
+
+    </div>
+
+  </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
 
 <script>
-(function(){
- var R={
-  mv:["Linux Mint (Xfce)","Léger et simple : idéal pour redonner de l’énergie à un ordinateur ancien."],
-  md:["Linux Mint (Cinnamon)","Un bureau familier pour qui vient de Windows, stable et sans surprise."],
-  ma:["Ubuntu ou Fedora","Très bien documentées, avec de nombreux logiciels à jour."],
-  jr:["Fedora ou Nobara","Pilotes récents et excellent support de Steam et Proton."],
-  jv:["Linux Mint","Un système sobre ; les jeux demandent toutefois un matériel suffisant."],
-  cc:["Fedora ou Debian","Outils de développement et de création complets, avec beaucoup de contrôle."]
- };
- function val(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:null}
- document.getElementById('go').onclick=function(){
-  var a=val('q1'),b=val('q2'),c=val('q3'),k,out=document.getElementById('result');
-  if(!a||!b||!c){out.hidden=false;out.textContent="Répondez aux trois questions pour obtenir une suggestion.";return}
-  if(a==='j')k=b==='r'?'jr':'jv';
-  else if(a==='c')k='cc';
-  else k=b==='v'?'mv':(c==='d'?'md':'ma');
-  out.hidden=false;
-  out.innerHTML="<strong>Pour commencer : "+R[k][0]+"</strong><br>"+R[k][1];
- };
- var chips=document.querySelectorAll('.chip');
- chips.forEach(function(ch){ch.onclick=function(){
-  chips.forEach(function(x){x.setAttribute('aria-pressed',x===ch)});
-  var f=ch.dataset.f;
-  document.querySelectorAll('#soft tr[data-c]').forEach(function(r){r.hidden=(f!=='all'&&r.dataset.c!==f)});
- }});
- var boxes=document.querySelectorAll('#chk input');
- boxes.forEach(function(b){b.onchange=function(){
-  var n=document.querySelectorAll('#chk input:checked').length;
-  document.getElementById('bar').value=n;
-  document.getElementById('msg').hidden=n<boxes.length;
- }});
-})();
+
+// MENU MOBILE
+
+const menuButton = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('.nav-links');
+
+menuButton.addEventListener('click', () => {
+
+  const isOpen = navigation.classList.toggle('active');
+
+  menuButton.setAttribute('aria-expanded', isOpen);
+  menuButton.setAttribute(
+    'aria-label',
+    isOpen ? 'Fermer le menu' : 'Ouvrir le menu'
+  );
+
+  menuButton.textContent = isOpen ? '✕' : '☰';
+
+});
+
+// FERMETURE DU MENU APRES CLIC
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+
+  link.addEventListener('click', () => {
+
+    navigation.classList.remove('active');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Ouvrir le menu');
+    menuButton.textContent = '☰';
+
+  });
+
+});
+
+// COPIE DU PROMPT
+
+const copyButton = document.getElementById('copyPrompt');
+
+const promptText = `Je voudrais créer un petit jeu de devinettes en Python pour débutants.
+
+L'ordinateur doit choisir un nombre au hasard entre 1 et 20.
+
+Le joueur doit essayer de le deviner. À chaque réponse, indique si le nombre recherché est plus grand ou plus petit.
+
+Quand le joueur trouve, affiche un message de félicitations.
+
+Explique-moi le code simplement.`;
+
+copyButton.addEventListener('click', async () => {
+
+  const message = document.getElementById('copyMessage');
+
+  try {
+
+    await navigator.clipboard.writeText(promptText);
+
+    copyButton.textContent = '✓ Exemple copié !';
+    message.textContent =
+      'Le prompt est copié. Vous pouvez maintenant le tester avec un assistant IA.';
+
+  } catch (error) {
+
+    message.textContent =
+      'La copie automatique est indisponible sur ce navigateur. Vous pouvez sélectionner le texte manuellement.';
+
+  }
+
+});
+
 </script>
+
 </body>
 </html>

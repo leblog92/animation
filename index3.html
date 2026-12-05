@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Windows, et si on passait à autre chose ? – Support de l’atelier THEMA</title>
+<style>
+:root{--bg:#f6f8f5;--surface:#fff;--ink:#17222b;--muted:#51606b;--line:#d5ddd3;--blue:#1f5f8b;--green:#3f7d2a;--green-soft:#e4f0dc;--sun:#e8a800;--dark:#1b1f23;--dark-ink:#e9edf0;--red:#b4382c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171b;--surface:#1b2227;--ink:#e8edf0;--muted:#a4b0b8;--line:#2f3a41;--blue:#6fb2e0;--green:#8cc56d;--green-soft:#22331d;--red:#f08a7d}}
+:root[data-theme="dark"]{--bg:#12171b;--surface:#1b2227;--ink:#e8edf0;--muted:#a4b0b8;--line:#2f3a41;--blue:#6fb2e0;--green:#8cc56d;--green-soft:#22331d;--red:#f08a7d}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:"DejaVu Sans",Verdana,system-ui,sans-serif;line-height:1.2;margin:0 0 .5em}
+h2{font-size:clamp(1.5rem,3.5vw,2rem);margin-top:0}
+h3{font-size:1.1rem}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+p{max-width:68ch}
+/* hero */
+.hero{background:linear-gradient(105deg,#15181b 0%,#23292e 38%,#3b6f94 62%,#9fcbe8 100%);color:#fff;padding:3.5rem 0 3rem;position:relative;overflow:hidden}
+.hero .meta{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;font-size:.95rem;opacity:.92;margin-bottom:1.5rem}
+.hero h1{font-size:clamp(2rem,6.5vw,4rem);max-width:15ch;text-shadow:0 2px 18px rgba(0,0,0,.55);margin-bottom:.4em}
+.hero p.lead{font-size:1.2rem;max-width:34ch;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.plates{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0}
+.plates span{background:#2c3238;border:1px solid #4a525a;color:#cfd6db;padding:.25rem .75rem;border-radius:3px;font-weight:700;font-size:.85rem;letter-spacing:.02em}
+.gate{display:inline-block;background:var(--sun);color:#1b1f23;font-weight:700;padding:.75rem 1.25rem;border-radius:999px;text-decoration:none}
+.tux{position:absolute;right:max(1rem,4vw);bottom:-8px;width:clamp(90px,16vw,170px);opacity:.95}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--surface);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:1.1rem;overflow-x:auto;padding-top:.6rem;padding-bottom:.6rem;white-space:nowrap}
+nav a{text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:600}
+nav a:hover{color:var(--ink)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+section{padding:3rem 0;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem}
+.card p{margin:.3em 0 0;color:var(--muted);font-size:.97rem}
+.pain{border-left:5px solid var(--red)}
+.good{border-left:5px solid var(--green)}
+.note{background:var(--green-soft);border-radius:10px;padding:1rem 1.25rem;margin-top:1.25rem}
+.warn{background:color-mix(in srgb,var(--sun) 18%,var(--surface));border-left:5px solid var(--sun);border-radius:10px;padding:1rem 1.25rem;margin-top:1.25rem}
+/* timeline */
+.tl{list-style:none;margin:1.5rem 0 0;padding:0 0 0 1.4rem;border-left:3px solid var(--blue)}
+.tl li{position:relative;margin-bottom:1.1rem}
+.tl li::before{content:"";position:absolute;left:calc(-1.4rem - 8px);top:.55rem;width:13px;height:13px;border-radius:50%;background:var(--sun);border:2px solid var(--bg)}
+.tl b{font-family:"DejaVu Sans",Verdana,sans-serif}
+/* tabs / buttons */
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.chip,.btn{font:inherit;font-size:.92rem;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.45rem .9rem;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"],.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"],:root[data-theme="dark"] .btn.primary{color:#0d1418}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"],:root:not([data-theme="light"]) .btn.primary{color:#0d1418}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:34rem;background:var(--surface)}
+th,td{text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--line);vertical-align:top;font-size:.95rem}
+th{background:var(--green-soft)}
+tr[hidden]{display:none}
+/* quiz */
+.q{margin:1rem 0}
+.q fieldset{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:.8rem 1.1rem}
+.q legend{font-weight:700;padding:0 .4rem}
+.q label{display:block;padding:.25rem 0;cursor:pointer}
+#result{margin-top:1rem}
+/* checklist */
+.check li{list-style:none;margin:.4rem 0}
+.check label{cursor:pointer}
+.check{padding:0}
+progress{width:100%;height:12px;accent-color:var(--green)}
+/* faq */
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.75rem 1.1rem;margin:.6rem 0}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0}
+dl{display:grid;grid-template-columns:minmax(8rem,12rem) 1fr;gap:.6rem 1.2rem}
+dt{font-weight:700}dd{margin:0;color:var(--muted)}
+@media (max-width:34rem){dl{grid-template-columns:1fr}dd{margin-bottom:.5rem}}
+footer{background:var(--blue);color:#fff;padding:2rem 0}
+footer a{color:#fff}
+:root[data-theme="dark"] footer{color:#0d1418}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <div class="meta"><span>Atelier THEMA</span><span>à l’occasion des 35 ans de Linux</span><span>Samedi 17 octobre 2026, 15h–16h30</span></div>
+  <h1>Windows, et si on passait à autre chose&nbsp;?</h1>
+  <p class="lead">Un système qui semble de moins en moins vous appartenir&nbsp;? Reprenez la main sur votre ordinateur.</p>
+  <div class="plates" aria-label="Ce qui agace avec Windows"><span>BLOATWARE</span><span>SPYWARE</span><span>TÉLÉMÉTRIE</span><span>LOURDEURS SYSTÈME</span></div>
+  <a class="gate" href="#essayer">Passer le portail : essayer Linux sans risque</a>
+ </div>
+ <svg class="tux" viewBox="0 0 100 120" aria-hidden="true"><ellipse cx="50" cy="66" rx="34" ry="46" fill="#111"/><ellipse cx="50" cy="75" rx="21" ry="33" fill="#fff"/><circle cx="39" cy="38" r="5" fill="#fff"/><circle cx="61" cy="38" r="5" fill="#fff"/><circle cx="40" cy="39" r="2" fill="#111"/><circle cx="60" cy="39" r="2" fill="#111"/><path d="M38 47q12-6 24 0q-3 10-12 10q-9 0-12-10z" fill="#e8a800"/><ellipse cx="30" cy="112" rx="18" ry="7" fill="#e8a800"/><ellipse cx="70" cy="112" rx="18" ry="7" fill="#e8a800"/></svg>
+</header>
+
+<nav aria-label="Sommaire"><div class="wrap">
+ <a href="#pourquoi">Pourquoi changer</a><a href="#linux">C’est quoi Linux</a><a href="#distros">Quelle version</a><a href="#logiciels">Vos logiciels</a><a href="#limites">Limites</a><a href="#essayer">Essayer</a><a href="#plan">Plan de migration</a><a href="#faq">Questions</a><a href="#glossaire">Glossaire</a>
+</div></nav>
+
+<main>
+<section id="pourquoi"><div class="wrap">
+ <h2>Pourquoi se poser la question&nbsp;?</h2>
+ <p>Personne n’est obligé de quitter Windows. Mais beaucoup de gens se reconnaissent dans au moins une de ces situations.</p>
+ <div class="grid" style="margin-top:1rem">
+  <div class="card pain"><h3>Des logiciels que vous n’avez pas choisis</h3><p>Applications préinstallées, démos, offres et suggestions : c’est ce qu’on appelle le <em>bloatware</em>. Le PC neuf arrive déjà encombré.</p></div>
+  <div class="card pain"><h3>Des données qui partent</h3><p>Windows envoie des données de diagnostic à Microsoft (la <em>télémétrie</em>). Une partie est réglable, mais il faut savoir où chercher, et les réglages changent avec les mises à jour.</p></div>
+  <div class="card pain"><h3>Un PC qui ralentit</h3><p>Services en arrière-plan, mises à jour lourdes, démarrage qui s’allonge. Un ordinateur de 8 ans devient pénible alors que son matériel fonctionne toujours.</p></div>
+  <div class="card pain"><h3>La fin de support de Windows 10</h3><p>Microsoft a arrêté les mises à jour de sécurité gratuites de Windows 10 le 14 octobre 2025. Windows 11 exige un matériel récent (puce TPM 2.0 notamment), donc beaucoup de PC en état de marche sont laissés de côté.</p></div>
+ </div>
+ <div class="note"><strong>Ce que Linux change&nbsp;:</strong> le système est composé de logiciels libres, dont le code est public. Vous pouvez voir ce qu’il fait, le modifier, le partager, et aucune licence ne vous est facturée. Les mises à jour ne s’imposent pas en plein travail, et il n’y a pas de logiciels « offerts » pré-installés.</div>
+</div></section>
+
+<section id="linux"><div class="wrap">
+ <h2>Linux, c’est quoi exactement&nbsp;?</h2>
+ <p>Techniquement, <strong>Linux est un noyau</strong> : la pièce centrale qui fait parler le logiciel avec le matériel. Autour, des équipes et des communautés assemblent tout le reste (bureau, navigateur, logiciels) pour fabriquer une <strong>distribution</strong>. C’est elle que vous installez.</p>
+ <div class="grid" style="margin:1rem 0">
+  <div class="card"><h3>Le noyau</h3><p>Écrit à l’origine par Linus Torvalds, aujourd’hui développé par des milliers de personnes et d’entreprises.</p></div>
+  <div class="card"><h3>La distribution</h3><p>Le noyau + des logiciels + un installateur + un gestionnaire de mises à jour. Exemples : Linux Mint, Ubuntu, Fedora.</p></div>
+  <div class="card"><h3>L’environnement de bureau</h3><p>Ce que vous voyez : barre des tâches, menu, fenêtres. Cinnamon, KDE Plasma ou GNOME changent l’aspect, pas le système en dessous.</p></div>
+ </div>
+ <p>Vous utilisez déjà Linux sans le savoir : Android repose sur son noyau, et la plupart des sites web, des box internet et des supercalculateurs tournent dessus.</p>
+ <h3 style="margin-top:1.8rem">35 ans en six dates</h3>
+ <ul class="tl">
+  <li><b>1991</b> : un étudiant finlandais, Linus Torvalds, annonce un système « juste pour le plaisir ». C’est le début de Linux.</li>
+  <li><b>1993</b> : naissance de Debian, l’une des plus anciennes distributions encore actives.</li>
+  <li><b>1996</b> : Tux, le manchot, devient la mascotte (celle de l’affiche).</li>
+  <li><b>2004</b> : première version d’Ubuntu, qui rend Linux accessible au grand public.</li>
+  <li><b>2008</b> : les premiers téléphones Android arrivent, avec un noyau Linux.</li>
+  <li><b>2018</b> : Valve lance Proton dans Steam, et des milliers de jeux Windows deviennent jouables sous Linux.</li>
+ </ul>
+</div></section>
+
+<section id="distros"><div class="wrap">
+ <h2>Quelle distribution pour vous&nbsp;?</h2>
+ <p>Trois questions, une suggestion de départ. Rien n’est définitif : vous pourrez toujours en essayer une autre.</p>
+ <div class="q"><fieldset><legend>Votre usage principal</legend>
+  <label><input type="radio" name="q1" value="m"> Internet, mail, bureautique, photos</label>
+  <label><input type="radio" name="q1" value="j"> Jeux vidéo</label>
+  <label><input type="radio" name="q1" value="c"> Création, développement, curiosité technique</label></fieldset></div>
+ <div class="q"><fieldset><legend>Votre ordinateur</legend>
+  <label><input type="radio" name="q2" value="v"> Ancien (plus de 8 ans) ou peu puissant</label>
+  <label><input type="radio" name="q2" value="r"> Récent</label></fieldset></div>
+ <div class="q"><fieldset><legend>Votre relation à l’informatique</legend>
+  <label><input type="radio" name="q3" value="d"> Je veux que ça ressemble à Windows et que ça marche</label>
+  <label><input type="radio" name="q3" value="a"> Je suis à l’aise pour apprendre de nouvelles choses</label></fieldset></div>
+ <button class="btn primary" id="go">Voir ma suggestion</button>
+ <div id="result" class="note" hidden aria-live="polite"></div>
+ <div class="scroll" style="margin-top:1.5rem"><table>
+  <tr><th>Distribution</th><th>Pour qui</th><th>Particularité</th></tr>
+  <tr><td><a href="https://linuxmint.com">Linux Mint</a></td><td>Débutants, ex-utilisateurs de Windows</td><td>Bureau Cinnamon familier, très stable, sobre</td></tr>
+  <tr><td><a href="https://zorin.com/os/">Zorin OS</a></td><td>Débutants qui veulent un look soigné</td><td>Bureau pensé pour ressembler à Windows ou macOS</td></tr>
+  <tr><td><a href="https://ubuntu.com">Ubuntu</a></td><td>Tout public</td><td>La plus répandue, énormément de tutoriels et d’aide</td></tr>
+  <tr><td><a href="https://fedoraproject.org">Fedora</a></td><td>Curieux, développeurs</td><td>Logiciels très récents, bureau GNOME ou KDE</td></tr>
+  <tr><td><a href="https://www.debian.org">Debian</a></td><td>Utilisateurs avancés, serveurs</td><td>Extrêmement stable, orientée « libre »</td></tr>
+ </table></div>
+</div></section>
+
+<section id="logiciels"><div class="wrap">
+ <h2>Et mes logiciels&nbsp;?</h2>
+ <p>Bonne nouvelle : pour la plupart des usages courants il existe un équivalent libre, souvent déjà installé. Filtrez par besoin.</p>
+ <div class="chips" role="group" aria-label="Filtrer par besoin">
+  <button class="chip" aria-pressed="true" data-f="all">Tout</button><button class="chip" aria-pressed="false" data-f="web">Internet</button><button class="chip" aria-pressed="false" data-f="bur">Bureautique</button><button class="chip" aria-pressed="false" data-f="img">Image et vidéo</button><button class="chip" aria-pressed="false" data-f="son">Son et musique</button>
+ </div>
+ <div class="scroll"><table id="soft">
+  <tr><th>Vous utilisez</th><th>Sous Linux</th><th>Remarque</th></tr>
+  <tr data-c="web"><td>Chrome, Edge</td><td>Firefox, Chromium, Brave</td><td>Les mêmes sites, les mêmes extensions</td></tr>
+  <tr data-c="web"><td>Outlook, Mail</td><td>Thunderbird</td><td>Gère aussi agenda et plusieurs comptes</td></tr>
+  <tr data-c="bur"><td>Word, Excel, PowerPoint</td><td>LibreOffice</td><td>Ouvre et enregistre les fichiers .docx, .xlsx et .pptx</td></tr>
+  <tr data-c="bur"><td>Acrobat Reader</td><td>Évince, Okular, Firefox</td><td>Lecture, annotation et signature de PDF</td></tr>
+  <tr data-c="img"><td>Photoshop</td><td>GIMP, Krita</td><td>Fonctions proches, interface différente</td></tr>
+  <tr data-c="img"><td>Illustrator</td><td>Inkscape</td><td>Dessin vectoriel complet</td></tr>
+  <tr data-c="img"><td>Premiere Pro</td><td>Kdenlive, DaVinci Resolve</td><td>Montage vidéo, y compris professionnel</td></tr>
+  <tr data-c="img"><td>Lecteur multimédia</td><td>VLC</td><td>Le même VLC qu’ailleurs</td></tr>
+  <tr data-c="son"><td>Audacity, Cubase</td><td>Audacity, Ardour</td><td>Enregistrement et édition audio</td></tr>
+  <tr data-c="son"><td>Spotify, Deezer</td><td>Applications web ou clients officiels</td><td>Accessibles aussi depuis le navigateur</td></tr>
+  <tr data-c="web"><td>Zoom, Teams, Discord</td><td>Versions Linux ou web</td><td>Le visio fonctionne dans le navigateur</td></tr>
+ </table></div>
+ <p style="margin-top:1rem">Pour chercher un équivalent : <a href="https://alternativeto.net">alternativeto.net</a>. Les logiciels s’installent depuis une « logithèque » (une boutique intégrée, sans publicité ni logiciel douteux).</p>
+</div></section>
+
+<section id="limites"><div class="wrap">
+ <h2>Soyons honnêtes : ce qui peut coincer</h2>
+ <p>Linux n’est pas une solution magique. Mieux vaut le savoir avant de se lancer.</p>
+ <div class="grid" style="margin:1rem 0">
+  <div class="card"><h3>Suite Adobe et Microsoft Office</h3><p>Pas de version native. Office existe en version web, Photoshop pas vraiment. Si votre travail en dépend, gardez Windows en parallèle.</p></div>
+  <div class="card"><h3>Certains jeux</h3><p>Beaucoup fonctionnent via Proton (consultez <a href="https://www.protondb.com">protondb.com</a>), mais certains jeux en ligne avec anti-triche restent incompatibles.</p></div>
+  <div class="card"><h3>Matériel particulier</h3><p>Imprimantes, scanners ou périphériques très spécifiques peuvent demander un essai préalable. Le mode « live » ci-dessous sert justement à ça.</p></div>
+  <div class="card"><h3>Le temps d’adaptation</h3><p>Les gestes changent un peu. Comptez quelques jours pour retrouver vos repères, comme en changeant de téléphone.</p></div>
+ </div>
+ <div class="warn"><strong>Pensez à la sauvegarde.</strong> Avant toute installation sur le disque, copiez vos documents, photos et mots de passe sur un disque externe. C’est la règle numéro un, pour Linux comme pour tout.</div>
+</div></section>
+
+<section id="essayer"><div class="wrap">
+ <h2>Essayer sans rien casser</h2>
+ <p>Une distribution peut démarrer depuis une clé USB, <strong>sans rien installer ni toucher à Windows</strong>. C’est le mode « live ». Vous testez la vitesse, le Wi-Fi, l’imprimante, et vous éteignez : tout redevient comme avant.</p>
+ <div class="grid" style="margin:1rem 0">
+  <div class="card good"><h3>1. Télécharger</h3><p>Récupérez l’image (fichier .iso) de la distribution choisie sur son site officiel.</p></div>
+  <div class="card good"><h3>2. Préparer la clé</h3><p>Avec une clé USB de 8 Go ou plus, utilisez Balena Etcher, Rufus ou <a href="https://www.ventoy.net">Ventoy</a>. La clé sera effacée.</p></div>
+  <div class="card good"><h3>3. Démarrer dessus</h3><p>Redémarrez et appuyez sur la touche du menu de démarrage (souvent F12, F9, Échap ou F2 selon la marque), puis choisissez la clé.</p></div>
+  <div class="card good"><h3>4. Tester</h3><p>Branchez-vous au Wi-Fi, ouvrez Firefox, testez l’impression, la webcam, le son. Puis décidez.</p></div>
+ </div>
+ <h3>Trois façons de s’installer ensuite</h3>
+ <div class="scroll"><table>
+  <tr><th>Option</th><th>Principe</th><th>À savoir</th></tr>
+  <tr><td>Remplacer Windows</td><td>Linux occupe tout le disque</td><td>Le plus simple et le plus léger. Sauvegarde obligatoire.</td></tr>
+  <tr><td>Double démarrage</td><td>Windows et Linux côte à côte, choix à l’allumage</td><td>Rassurant pour la transition, demande de réduire la partition Windows.</td></tr>
+  <tr><td>Deuxième disque ou vieux PC</td><td>Linux sur un autre support</td><td>Une bonne façon de redonner vie à un ordinateur délaissé.</td></tr>
+ </table></div>
+ <div class="note">Dans les ateliers multimédia, venez avec une clé USB vide : nous pouvons préparer ensemble une clé « live » pour tester chez vous.</div>
+</div></section>
+
+<section id="plan"><div class="wrap">
+ <h2>Votre plan de migration</h2>
+ <p>Cochez ce qui est fait. La barre indique où vous en êtes.</p>
+ <progress id="bar" max="8" value="0" aria-label="Progression"></progress>
+ <ul class="check" id="chk">
+  <li><label><input type="checkbox"> J’ai listé les logiciels que j’utilise vraiment</label></li>
+  <li><label><input type="checkbox"> J’ai vérifié qu’ils ont un équivalent (ou une version web)</label></li>
+  <li><label><input type="checkbox"> J’ai sauvegardé mes documents, photos et mots de passe</label></li>
+  <li><label><input type="checkbox"> J’ai noté mes clés de licence et mes identifiants importants</label></li>
+  <li><label><input type="checkbox"> J’ai choisi une distribution</label></li>
+  <li><label><input type="checkbox"> J’ai préparé une clé USB live</label></li>
+  <li><label><input type="checkbox"> J’ai testé mon matériel (Wi-Fi, imprimante, webcam, son)</label></li>
+  <li><label><input type="checkbox"> Je sais comment je veux m’installer (remplacer, double démarrage…)</label></li>
+ </ul>
+ <p id="msg" class="note" hidden>Tout est coché : vous êtes prêt à passer le portail.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+ <h2>Questions fréquentes</h2>
+ <details><summary>Est-ce vraiment gratuit&nbsp;?</summary><p>Oui. Les distributions grand public sont gratuites, tout comme la plupart des logiciels. Beaucoup de projets vivent de dons, et vous pouvez les soutenir si vous le souhaitez.</p></details>
+ <details><summary>Faut-il savoir programmer ou utiliser le terminal&nbsp;?</summary><p>Non. Un usage quotidien se fait à la souris, avec des fenêtres et des menus. Le terminal est un outil pratique, jamais obligatoire pour débuter.</p></details>
+ <details><summary>Y a-t-il des virus&nbsp;?</summary><p>Beaucoup moins de menaces visent Linux au quotidien, et les logiciels s’installent depuis des dépôts vérifiés. Mais aucun système n’est invulnérable : gardez-le à jour et restez prudent avec les fichiers et liens reçus.</p></details>
+ <details><summary>Mon vieux PC peut-il en profiter&nbsp;?</summary><p>C’est souvent le cas. Des distributions légères (Linux Mint avec le bureau Xfce, par exemple) fonctionnent bien sur des machines qui n’ont plus de support Windows.</p></details>
+ <details><summary>Qui me dépanne si ça ne marche pas&nbsp;?</summary><p>Les communautés francophones (forums des distributions, entraide en ligne), les groupes d’utilisateurs locaux et les ateliers comme celui-ci. Les problèmes courants sont presque toujours déjà documentés.</p></details>
+ <details><summary>Puis-je revenir à Windows&nbsp;?</summary><p>Oui, en le réinstallant (c’est pourquoi la sauvegarde et le test en mode live comptent). Le double démarrage permet même de ne jamais vraiment le quitter.</p></details>
+ <details><summary>Quelle est la différence avec macOS ou Android&nbsp;?</summary><p>Tous deux ont une base voisine de Unix (macOS) ou du noyau Linux (Android), mais ils sont contrôlés par une seule entreprise. Une distribution Linux est modifiable et remplaçable par vous.</p></details>
+</div></section>
+
+<section id="glossaire"><div class="wrap">
+ <h2>Petit glossaire</h2>
+ <dl>
+  <dt>Logiciel libre</dt><dd>Programme dont le code est ouvert : on peut l’utiliser, l’étudier, le modifier et le partager.</dd>
+  <dt>Noyau (kernel)</dt><dd>Cœur du système qui gère processeur, mémoire et matériel.</dd>
+  <dt>Distribution</dt><dd>Version complète de Linux prête à installer.</dd>
+  <dt>Bureau</dt><dd>L’interface graphique : fenêtres, menus, barre des tâches.</dd>
+  <dt>Live USB</dt><dd>Clé USB qui démarre Linux sans l’installer.</dd>
+  <dt>Dépôt / logithèque</dt><dd>Catalogue de logiciels vérifiés d’où l’on installe tout en un clic.</dd>
+  <dt>Télémétrie</dt><dd>Envoi automatique de données d’usage à l’éditeur du système ou d’un logiciel.</dd>
+  <dt>Bloatware</dt><dd>Logiciels préinstallés dont on n’a pas besoin et qui encombrent la machine.</dd>
+  <dt>Double démarrage</dt><dd>Deux systèmes sur le même ordinateur, au choix à l’allumage.</dd>
+  <dt>Proton</dt><dd>Couche de compatibilité de Steam qui fait tourner des jeux Windows sous Linux.</dd>
+ </dl>
+ <h3 style="margin-top:2rem">Pour aller plus loin</h3>
+ <ul>
+  <li><a href="https://distrowatch.com">DistroWatch</a> : panorama de toutes les distributions.</li>
+  <li><a href="https://alternativeto.net">AlternativeTo</a> : trouver l’équivalent d’un logiciel.</li>
+  <li><a href="https://www.protondb.com">ProtonDB</a> : compatibilité de vos jeux Steam.</li>
+  <li><a href="https://endof10.org">End of 10</a> : campagne pour donner une seconde vie aux PC laissés par Windows 10.</li>
+ </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <strong>Pôle Culture – Médiathèque Jacques Baumel</strong><br>
+ 15-21 boulevard du Maréchal Foch, 92500 Rueil-Malmaison<br>
+ Tél. accueil&nbsp;: 01 47 14 54 54 – <a href="https://mediatheque-rueilmalmaison.fr">mediatheque-rueilmalmaison.fr</a>
+</div></footer>
+
+<script>
+(function(){
+ var R={
+  mv:["Linux Mint (Xfce)","Léger et simple : idéal pour redonner de l’énergie à un ordinateur ancien."],
+  md:["Linux Mint (Cinnamon)","Un bureau familier pour qui vient de Windows, stable et sans surprise."],
+  ma:["Ubuntu ou Fedora","Très bien documentées, avec de nombreux logiciels à jour."],
+  jr:["Fedora ou Nobara","Pilotes récents et excellent support de Steam et Proton."],
+  jv:["Linux Mint","Un système sobre ; les jeux demandent toutefois un matériel suffisant."],
+  cc:["Fedora ou Debian","Outils de développement et de création complets, avec beaucoup de contrôle."]
+ };
+ function val(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:null}
+ document.getElementById('go').onclick=function(){
+  var a=val('q1'),b=val('q2'),c=val('q3'),k,out=document.getElementById('result');
+  if(!a||!b||!c){out.hidden=false;out.textContent="Répondez aux trois questions pour obtenir une suggestion.";return}
+  if(a==='j')k=b==='r'?'jr':'jv';
+  else if(a==='c')k='cc';
+  else k=b==='v'?'mv':(c==='d'?'md':'ma');
+  out.hidden=false;
+  out.innerHTML="<strong>Pour commencer : "+R[k][0]+"</strong><br>"+R[k][1];
+ };
+ var chips=document.querySelectorAll('.chip');
+ chips.forEach(function(ch){ch.onclick=function(){
+  chips.forEach(function(x){x.setAttribute('aria-pressed',x===ch)});
+  var f=ch.dataset.f;
+  document.querySelectorAll('#soft tr[data-c]').forEach(function(r){r.hidden=(f!=='all'&&r.dataset.c!==f)});
+ }});
+ var boxes=document.querySelectorAll('#chk input');
+ boxes.forEach(function(b){b.onchange=function(){
+  var n=document.querySelectorAll('#chk input:checked').length;
+  document.getElementById('bar').value=n;
+  document.getElementById('msg').hidden=n<boxes.length;
+ }});
+})();
+</script>
+</body>
+</html>

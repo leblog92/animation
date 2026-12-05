@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercices : créer des programmes avec l'IA | Atelier THEMA</title>
+<meta name="theme-color" content="#071329">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071329;--blue:#087df5;--cyan:#25c6ff;--gold:#ffbf32;--gold-light:#ffe09a;--muted:#a9bad3;--light-bg:#f3f6fb;--text:#15243b;--radius:22px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:#fff;line-height:1.7}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.2}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,90%);margin:auto}
+.eyebrow{display:inline-block;color:var(--blue);font-weight:800;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:15px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 25px;border-radius:50px;font-weight:800;transition:.25s;border:2px solid transparent}
+.btn-primary{background:var(--gold);color:var(--navy)}
+.btn-primary:hover{background:#ffd46b;transform:translateY(-3px)}
+header{background:rgba(7,19,41,.96);color:#fff;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,.08)}
+.navbar{min-height:75px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font-family:'Space Grotesk',sans-serif;font-size:1.35rem;font-weight:700}
+.brand span{color:var(--gold)}
+.nav-links{display:flex;gap:24px;align-items:center;list-style:none;font-size:.9rem;flex-wrap:wrap}
+.nav-links a:hover{color:var(--gold)}
+.nav-links .nav-cta{background:var(--gold);color:var(--navy);padding:10px 18px;border-radius:30px;font-weight:800}
+.hero{color:#fff;padding:85px 0;background:radial-gradient(circle at 85% 40%,rgba(0,143,255,.22),transparent 30%),linear-gradient(135deg,#050d20,#0b1c3c 60%,#071329)}
+.hero h1{font-size:clamp(2.3rem,5vw,4rem);letter-spacing:-1.5px;margin-bottom:20px;max-width:760px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:620px;color:#c4d2e7;font-size:1.15rem;margin-bottom:30px}
+.levels-nav{display:flex;flex-wrap:wrap;gap:12px}
+.levels-nav a{border:1px solid rgba(255,255,255,.45);padding:10px 20px;border-radius:30px;font-weight:700;font-size:.92rem}
+.levels-nav a:hover{background:#fff;color:var(--navy)}
+.level{padding:90px 0}
+.level:nth-of-type(even){background:var(--light-bg)}
+.level-head{display:flex;align-items:center;gap:18px;margin-bottom:12px}
+.badge{font-size:.78rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:7px 14px;border-radius:20px}
+.b1{background:#dcf7e6;color:#13703a}.b2{background:#fff3d4;color:#936000}.b3{background:#fde2e2;color:#a12626}
+.level h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.level-intro{color:#64748b;max-width:660px;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.card{background:#fff;border-radius:var(--radius);padding:30px;box-shadow:0 8px 25px rgba(10,30,60,.07);display:flex;flex-direction:column}
+.level:nth-of-type(even) .card{box-shadow:0 8px 25px rgba(10,30,60,.05)}
+.card .icon{font-size:1.9rem;margin-bottom:12px}
+.card h3{font-size:1.2rem;margin-bottom:10px}
+.card > p{color:#64748b;margin-bottom:16px}
+.prompt{background:#030b19;border:1px solid rgba(37,198,255,.3);border-radius:14px;padding:16px;color:#d7e8ff;font-family:monospace;font-size:.88rem;line-height:1.6;margin-bottom:14px;flex:1}
+.prompt b{display:block;color:var(--cyan);font-size:.72rem;text-transform:uppercase;margin-bottom:6px}
+.tag{display:inline-block;background:#e0efff;color:#05509e;padding:4px 11px;border-radius:20px;font-size:.76rem;font-weight:800;margin:0 6px 6px 0}
+.copy{align-self:flex-start;background:var(--gold);color:var(--navy);border:0;padding:10px 18px;border-radius:30px;font-weight:800;cursor:pointer;margin-top:6px}
+.copy:hover{background:var(--gold-light)}
+.tip{background:var(--navy);color:#fff;padding:60px 0;text-align:center}
+.tip h2{font-size:1.8rem;margin-bottom:12px}
+.tip p{color:var(--muted);max-width:640px;margin:0 auto 28px}
+footer{background:#030b19;color:#9cacc4;padding:30px 0;font-size:.85rem}
+footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{text-decoration:underline}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.level{padding:65px 0}.hero{padding:65px 0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="brand">Atelier <span>THEMA.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">← Retour à l'atelier</a></li>
+      <li><a href="#debutant">Débutant</a></li>
+      <li><a href="#intermediaire">Intermédiaire</a></li>
+      <li><a href="#avance">Avancé</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow" style="color:var(--gold)">Atelier THEMA · Café IA</span>
+    <h1>Des exercices pour <span>créer avec l'IA</span></h1>
+    <p>
+      Choisissez un niveau, copiez un prompt, collez-le dans l'assistant IA de votre choix
+      puis testez le programme obtenu. Chaque exemple se prolonge en demandant à l'IA de l'améliorer.
+    </p>
+    <div class="levels-nav">
+      <a href="#debutant">🌱 Débutant</a>
+      <a href="#intermediaire">🚀 Intermédiaire</a>
+      <a href="#avance">🔥 Avancé</a>
+    </div>
+  </div>
+</section>
+
+<!-- DEBUTANT -->
+<section class="level" id="debutant">
+  <div class="container">
+    <div class="level-head"><span class="badge b1">Niveau 1</span></div>
+    <h2>Débutant</h2>
+    <p class="level-intro">
+      Des programmes courts qui tiennent en quelques lignes. L'objectif : découvrir comment
+      décrire une idée simple et lancer son premier programme Python.
+    </p>
+    <div class="grid">
+
+      <article class="card">
+        <div class="icon">👋</div>
+        <h3>Le programme qui vous salue</h3>
+        <p>Votre tout premier programme : il pose une question et répond.</p>
+        <div class="prompt"><b>Prompt</b><span class="txt">Écris un programme Python pour débutant qui demande mon prénom puis m'affiche un message de bienvenue personnalisé. Explique chaque ligne simplement.</span></div>
+        <div><span class="tag">input</span><span class="tag">print</span></div>
+        <button class="copy">📋 Copier</button>
+      </article>
+
+      <article class="card">
+        <div class="icon">🎲</div>
+        <h3>Le jeu de devinettes</h3>
+        <p>L'ordinateur choisit un nombre, vous devez le trouver.</p>
+        <div class="prompt"><b>Prompt</b><span class="txt">Crée un jeu de devinettes en Python : l'ordinateur choisit un nombre entre 1 et 20, je dois le deviner. Dis-moi « plus grand » ou « plus petit » à chaque essai, puis félicite-moi quand je trouve. Explique le code simplement.</span></div>
+        <div><span class="tag">random</span><span class="tag">boucle</span><span class="tag">condition</span></div>
+        <button class="copy">📋 Copier</button>
+      </article>
+
+      <article class="card">
+        <div class="icon">🧮</div>
+        <h3>Le calculateur de pourboire</h3>
+        <p>Un outil pratique pour partager l'addition au restaurant.</p>
+        <div class="prompt"><b>Prompt</b><span class="txt">Écris un petit programme Python qui me demande le montant d'une addition, le pourcentage de pourboire et le nombre de personnes, puis affiche combien chacun doit payer. Utilise un langage simple et commente le code.</span></div>
+        <div><span class="tag">nombres</span><span class="tag">calculs</span></div>
+        <button class="copy">📋 Copier</button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- INTERMEDIAIRE -->
+<section class="level" id="intermediaire">
+  <div class="container">
+    <div class="level-head"><span class="badge b2">Niveau 2</span></div>
+    <h2>Intermédiaire</h2>
+    <p class="level-intro">
+      Des projets plus complets qui manipulent des listes, des fichiers ou une petite interface.
+      Vous apprenez à affiner votre demande et à corriger le résultat avec l'IA.
+    </p>
+    <div class="grid">
+
+      <article class="card">
+        <div class="icon">❓</div>
+        <h3>Un quiz avec score</h3>
+        <p>Un questionnaire sur le thème de votre choix, avec un bilan final.</p>
+        <div class="prompt"><b>Prompt</b><span class="txt">Crée un quiz en Python de 5 questions sur la ville de Rueil-Malmaison, avec 3 choix de réponse par question. Compte les points, affiche la bonne réponse en cas d'erreur et donne un score final avec un message d'encouragement. Range les questions dans une liste pour que je puisse les modifier facilement.</span></div>
+        <div><span class="tag">listes</span><span class="tag">dictionnaires</span><span class="tag">fonctions</span></div>
+        <button class="copy">📋 Copier</button>
+      </article>
+
+      <article class="card">
+        <div class="icon">📒</div>
+        <h3>Le carnet de dépenses</h3>
+        <p>Un suivi de budget qui garde vos données d'une fois sur l'autre.</p>
+        <div class="prompt"><b>Prompt</b><span class="txt">Écris un programme Python qui me permet d'ajouter des dépenses (nom, montant, catégorie), de les enregistrer dans un fichier CSV et d'afficher le total par catégorie. Propose un petit menu avec les choix : ajouter, afficher le bilan, quitter. Explique comment le fichier est lu et écrit.</span></div>
+        <div><span class="tag">fichiers CSV</span><span class="tag">menu</span><span class="tag">totaux</span></div>
+        <button class="copy">📋 Copier</button>
+      </article>
+
+      <article class="card">
+        <div class="icon">🪢</div>
+        <h3>Le jeu du pendu</h3>
+        <p>Un grand classique, avec une liste de mots à deviner.</p>
+        <div class="prompt"><b>Prompt</b><span class="txt">Crée un jeu du pendu en Python avec une liste de 15 mots français. Affiche le mot sous la forme « _ a _ _ », limite à 7 erreurs et dessine le pendu en caractères simples. Demande-moi à la fin si je veux rejouer. Découpe le code en fonctions et explique-les une par une.</span></div>
+        <div><span class="tag">chaînes</span><span class="tag">boucles</span><span class="tag">fonctions</span></div>
+        <button class="copy">📋 Copier</button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- AVANCE -->
+<section class="level" id="avance">
+  <div class="container">
+    <div class="level-head"><span class="badge b3">Niveau 3</span></div>
+    <h2>Avancé</h2>
+    <p class="level-intro">
+      Des projets qui automatisent de vraies tâches ou mobilisent des bibliothèques Python.
+      Ici, l'IA devient un partenaire de conception : vous précisez, testez, demandez des corrections.
+    </p>
+    <div class="grid">
+
+      <article class="card">
+        <div class="icon">🗂️</div>
+        <h3>Le trieur de fichiers</h3>
+        <p>Rangez automatiquement un dossier « Téléchargements » en désordre.</p>
+        <div class="prompt"><b>Prompt</b><span class="txt">Écris un script Python qui parcourt un dossier et range les fichiers dans des sous-dossiers selon leur type (images, documents, vidéos, autres). Avant de déplacer quoi que ce soit, affiche la liste des actions prévues et demande-moi confirmation. Gère les fichiers qui portent le même nom et explique les précautions prises pour ne rien perdre.</span></div>
+        <div><span class="tag">os / pathlib</span><span class="tag">sécurité</span><span class="tag">automatisation</span></div>
+        <button class="copy">📋 Copier</button>
+      </article>
+
+      <article class="card">
+        <div class="icon">📊</div>
+        <h3>Analyser des données et les tracer</h3>
+        <p>Transformer un tableau de chiffres en graphique lisible.</p>
+        <div class="prompt"><b>Prompt</b><span class="txt">J'ai un fichier CSV avec les colonnes « date », « livre » et « nombre_prets ». Écris un programme Python avec pandas et matplotlib qui calcule le total de prêts par mois, repère le livre le plus emprunté et enregistre un graphique en barres au format PNG. Explique chaque bibliothèque utilisée et ce que fait chaque étape.</span></div>
+        <div><span class="tag">pandas</span><span class="tag">matplotlib</span><span class="tag">données</span></div>
+        <button class="copy">📋 Copier</button>
+      </article>
+
+      <article class="card">
+        <div class="icon">🖥️</div>
+        <h3>Une application avec interface</h3>
+        <p>Passer de la console à une vraie fenêtre avec des boutons.</p>
+        <div class="prompt"><b>Prompt</b><span class="txt">Crée avec Tkinter une application Python « liste de choses à faire » : un champ pour saisir une tâche, un bouton Ajouter, une liste où l'on peut cocher ou supprimer les tâches, et une sauvegarde automatique dans un fichier JSON. Structure le code en classes claires et explique comment l'améliorer ensuite (couleurs, dates, rappels).</span></div>
+        <div><span class="tag">Tkinter</span><span class="tag">classes</span><span class="tag">JSON</span></div>
+        <button class="copy">📋 Copier</button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="tip">
+  <div class="container">
+    <h2>Le bon réflexe : itérer avec l'IA</h2>
+    <p>
+      Si le programme affiche une erreur, copiez le message dans la conversation et demandez
+      à l'IA de l'expliquer, puis de corriger le code. Testez, observez, ajustez : c'est ainsi qu'on apprend.
+    </p>
+    <a href="index.html" class="btn btn-primary">← Retour à la page de l'atelier</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span>© 2026 · Médiathèque Jacques Baumel · Atelier THEMA</span>
+    <a href="#debutant">Retour en haut ↑</a>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (btn) {
+  btn.addEventListener('click', async function () {
+    var text = btn.closest('.card').querySelector('.txt').textContent.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = '✓ Copié !';
+    } catch (e) {
+      btn.textContent = 'Sélectionnez le texte à la main';
+    }
+    setTimeout(function () { btn.textContent = '📋 Copier'; }, 2500);
+  });
+});
+</script>
+
+</body>
+</html>
